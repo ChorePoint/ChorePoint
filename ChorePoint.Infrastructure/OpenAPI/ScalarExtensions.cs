@@ -29,6 +29,7 @@ public static class ScalarExtensions
                 .WithTitle(app.Environment.ApplicationName)
                 .ForceDarkMode()
                 .ExpandAllTags()
+                .HideDeveloperTools()
                 .DisableTelemetry();
 
             options.Theme = ScalarTheme.Moon;

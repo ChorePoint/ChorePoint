@@ -1,5 +1,3 @@
-using Projects;
-
 using Serilog;
 using Serilog.Sinks.SystemConsole.Themes;
 
@@ -27,11 +25,11 @@ try
     var seedTestData = builder.AddParameter("seed-test-data");
 
     var sensitiveDatabaseLoggingValue = bool.Parse(await sensitiveDatabaseLogging.Resource.GetValueAsync(CancellationToken.None)
-                                              ?? throw new InvalidOperationException("database-log-sensitive-values must be set to either true or false"));
+                                              ?? throw new InvalidOperationException("'database-log-sensitive-values' must be set to either true or false"));
     var enableMigrationServiceValue = bool.Parse(await enableMigrationService.Resource.GetValueAsync(CancellationToken.None)
-                                                 ?? throw new InvalidOperationException("enable-migration-service must be set to either true or false"));
+                                                 ?? throw new InvalidOperationException("'enable-migration-service' must be set to either true or false"));
     var seedTestDataValue = bool.Parse(await seedTestData.Resource.GetValueAsync(CancellationToken.None)
-                                       ?? throw new InvalidOperationException("seed-test-data must be set to either true or false"));
+                                       ?? throw new InvalidOperationException("'seed-test-data' must be set to either true or false"));
 
     var postgres = builder.AddPostgres("postgres").WithDbGate();
     var redis = builder.AddRedis("redis").WithRedisCommander();
@@ -60,7 +58,7 @@ try
         .WaitFor(db);
 
     var api = builder
-        .AddProject<ChorePoint_API>("api")
+        .AddDotnetProject("api", "../../ChorePoint.API/ChorePoint.API.csproj")
         .WithHttpHealthCheck("/health")
         .WithEnvironment("Api__KidLoginCodeTimeout", kidLoginCodeTimeout)
         .WithEnvironment("Authentication__JwtKey", jwtKey)
@@ -84,26 +82,25 @@ try
                 continue;
             }
 
-            url.DisplayText = $"Scalar ({url.Endpoint.Scheme.ToUpper()})";
+            url.DisplayText = $"Scalar ({url.Endpoint.Scheme.ToUpperInvariant()})";
 
             if (url.DisplayLocation is UrlDisplayLocation.SummaryAndDetails)
             {
                 context.Urls.Add(new ResourceUrlAnnotation
                 {
                     Url = $"{url.Url[..url.Url.IndexOf("/scalar", StringComparison.Ordinal)]}/hangfire",
-                    DisplayText = $"Hangfire ({url.Endpoint.Scheme.ToUpper()})"
+                    DisplayText = $"Hangfire ({url.Endpoint.Scheme.ToUpperInvariant()})"
                 });
             }
         }
     });
 
-    api.AddEFMigrations("ef-helper", "ChorePoint.Infrastructure.AppDbContext")
-        .WithMigrationsProject<ChorePoint_Infrastructure>();
+    api.AddEFMigrations("ef-helper", "ChorePoint.Infrastructure.AppDbContext");
 
     if (enableMigrationServiceValue)
     {
         var migrationService = builder
-            .AddProject<ChorePoint_MigrationService>("migration-service")
+            .AddDotnetProject("migration-service", "../../services/ChorePoint.MigrationService/ChorePoint.MigrationService.csproj")
             .WithEnvironment("Database__EnableSensitiveLogging", sensitiveDatabaseLogging)
             .WithEnvironment("Database__SeedTestData", seedTestData)
             .WithReference(dbConnection)
