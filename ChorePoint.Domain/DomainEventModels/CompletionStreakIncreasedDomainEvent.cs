@@ -4,7 +4,4 @@ using MediatR;
 
 namespace ChorePoint.Domain.DomainEventModels;
 
-public class CompletionStreakIncreasedDomainEvent(KidChore kidChore) : INotification
-{
-    public KidChore KidChore { get; } = kidChore;
-}
+public sealed record CompletionStreakIncreasedDomainEvent(KidChore KidChore) : INotification;

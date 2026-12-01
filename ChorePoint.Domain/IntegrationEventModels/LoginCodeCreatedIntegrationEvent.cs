@@ -1,7 +1,3 @@
 namespace ChorePoint.Domain.IntegrationEventModels;
 
-public class LoginCodeCreatedIntegrationEvent(int kidId, string code) : IntegrationEventModelBase
-{
-    public int KidId { get; } = kidId;
-    public string Code { get; } = code;
-}
+public sealed record LoginCodeCreatedIntegrationEvent(int KidId, string Code);

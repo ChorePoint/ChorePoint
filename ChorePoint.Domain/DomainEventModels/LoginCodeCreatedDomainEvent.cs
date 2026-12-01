@@ -4,7 +4,4 @@ using MediatR;
 
 namespace ChorePoint.Domain.DomainEventModels;
 
-public class LoginCodeCreatedDomainEvent(LoginCode loginCode) : INotification
-{
-    public LoginCode LoginCode { get; } = loginCode;
-}
+public sealed record LoginCodeCreatedDomainEvent(LoginCode LoginCode) : INotification;

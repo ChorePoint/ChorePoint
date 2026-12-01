@@ -38,6 +38,7 @@ using FluentValidation;
 
 using MediatR;
 
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
@@ -58,6 +59,13 @@ public static class ApplicationExtensions
 
         services.AddValidatorsFromAssembly(typeof(ApplicationExtensions).Assembly);
         services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+
+        var apiOptions = builder.Configuration.GetSection(ApiOptions.ConfigurationSectionName).Get<ApiOptions>()
+                              ?? throw new InvalidOperationException("Api options could not be populated correctly");
+        if (apiOptions.EnableRequestHandlerPerformanceLogging)
+        {
+            services.AddTransient(typeof(IPipelineBehavior<,>), typeof(RequestHandlerPerformanceLoggingBehavior<,>));
+        }
 
         services.Configure<ApiOptions>(builder.Configuration.GetSection(ApiOptions.ConfigurationSectionName));
 

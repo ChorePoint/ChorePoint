@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <Features>runtime-async=on</Features>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <UserSecretsId>dotnet-ChorePoint.CompletionStreakBreakerService-cc37bba6-bbbd-42f0-991f-494f5ce6ff28</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Hangfire" Version="1.8.25" />
+    <PackageReference Include="Serilog" Version="4.4.0" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\aspire\ChorePoint.ServiceDefaults\ChorePoint.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\..\ChorePoint.Infrastructure\ChorePoint.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

@@ -23,8 +23,8 @@ try
 
     var services = builder.Services;
 
+    // Isn't used but AppDbContext requires IMediator to be registered
     services.AddMediatR();
-    services.AddDomainEventHandlers();
 
     services.AddScoped<PasswordHasher<string>>();
 

@@ -22,6 +22,7 @@ try
 
     builder.AddAuthentication();
     builder.AddDatabase();
+    builder.AddEventBusPublishing();
     builder.AddCaching();
     builder.AddHangfire();
     builder.AddApplication();
@@ -41,6 +42,8 @@ try
 
     var app = builder.Build();
 
+    app.UseSerilogRequestLoggingIfEnabled();
+
     app.MapControllers();
     app.MapDefaultEndpoints();
     app.UseScalar();
@@ -50,7 +53,6 @@ try
 
     app.UseExceptionHandler();
     app.UseRateLimiter();
-    app.UseSerilogRequestLogging();
     app.UseHttpsRedirection();
     app.UseHangfireDashboard();
 

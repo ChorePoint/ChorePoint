@@ -1,5 +1,8 @@
+using ChorePoint.ServiceDefaults.Options;
+
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Hosting;
@@ -9,6 +12,7 @@ using OpenTelemetry.Metrics;
 using OpenTelemetry.Trace;
 
 using Serilog;
+using Serilog.Events;
 
 namespace ChorePoint.ServiceDefaults;
 
@@ -18,40 +22,68 @@ public static class Extensions
     private const string HealthEndpointPath = "/health";
     private const string AlivenessEndpointPath = "/alive";
 
-    public static WebApplication MapDefaultEndpoints(this WebApplication app)
+    extension(WebApplication app)
     {
-        var healthChecks = app.MapGroup("");
-
-        healthChecks
-            .CacheOutput(HealthChecksPolicyName)
-            .WithRequestTimeout(HealthChecksPolicyName);
-
-        healthChecks.MapHealthChecks(HealthEndpointPath);
-
-        healthChecks.MapHealthChecks(AlivenessEndpointPath, new HealthCheckOptions
+        public WebApplication MapDefaultEndpoints()
         {
-            Predicate = static r => r.Tags.Contains("live")
-        });
+            var healthChecks = app.MapGroup("");
 
-        app.UseRequestTimeouts();
-        app.UseOutputCache();
+            healthChecks
+                .CacheOutput(HealthChecksPolicyName)
+                .WithRequestTimeout(HealthChecksPolicyName);
 
-        return app;
+            healthChecks.MapHealthChecks(HealthEndpointPath);
+
+            healthChecks.MapHealthChecks(AlivenessEndpointPath, new HealthCheckOptions
+            {
+                Predicate = static r => r.Tags.Contains("live")
+            });
+
+            app.UseRequestTimeouts();
+            app.UseOutputCache();
+
+            return app;
+        }
+
+        public WebApplication UseSerilogRequestLoggingIfEnabled()
+        {
+            var serilogRequestLoggingOptions = app.Configuration.GetSection(SerilogRequestLoggingOptions.ConfigurationSectionName).Get<SerilogRequestLoggingOptions>()
+                                 ?? throw new InvalidOperationException("SerilogRequestLogging options could not be populated correctly");
+
+            if (serilogRequestLoggingOptions.EnableSerilogRequestLoggingMiddleware)
+            {
+                app.UseSerilogRequestLogging(configureOptions: options => options.IncludeQueryInRequestPath = serilogRequestLoggingOptions.IncludeQueryInRequestPath);
+            }
+
+            return app;
+        }
     }
 
     extension<TBuilder>(TBuilder builder) where TBuilder : IHostApplicationBuilder
     {
         public TBuilder AddServiceDefaults()
         {
+            var loggingOptions = builder.Configuration.GetSection(LoggingOptions.ConfigurationSectionName).Get<LoggingOptions>()
+                                 ?? throw new InvalidOperationException("Logging options could not be populated correctly");
+
+            if (!Enum.TryParse(loggingOptions.GlobalMinimumLevel, out LogEventLevel globalMinimumLevel)
+                || !Enum.TryParse(loggingOptions.MicrosoftMinimumLevelOverride, out LogEventLevel microsoftMinimumLevelOverride)
+                || !Enum.TryParse(loggingOptions.AspNetCoreMinimumLevelOverride, out LogEventLevel aspNetCoreMinimumLevelOverride))
+            {
+                throw new InvalidOperationException("LoggingOptions values could not be converted to LogEventLevel");
+            }
+
             var services = builder.Services;
 
             services.AddSerilog((serviceProvider, lc) => lc
                 .ReadFrom.Configuration(builder.Configuration)
                 .ReadFrom.Services(serviceProvider)
+                .MinimumLevel.Is(globalMinimumLevel)
+                .MinimumLevel.Override("Microsoft", microsoftMinimumLevelOverride)
+                .MinimumLevel.Override("Microsoft.AspNetCore", aspNetCoreMinimumLevelOverride)
                 .Enrich.FromLogContext()
                 .WriteTo.OpenTelemetry()
             );
-
             builder.ConfigureOpenTelemetry();
 
             builder.AddDefaultHealthChecks();
@@ -63,6 +95,8 @@ public static class Extensions
                 http.AddStandardResilienceHandler();
                 http.AddServiceDiscovery();
             });
+
+            services.Configure<LoggingOptions>(builder.Configuration.GetSection(LoggingOptions.ConfigurationSectionName));
 
             return builder;
         }

@@ -4,5 +4,5 @@ public class CacheOptions
 {
     public const string ConfigurationSectionName = "Cache";
 
-    public bool EnableCaching { get; set; }
+    public bool EnableCaching { get; init; }
 }
