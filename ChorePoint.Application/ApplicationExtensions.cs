@@ -123,6 +123,7 @@ public static class ApplicationExtensions
         {
             services.AddTransient<INotificationHandler<CompletionStreakBrokenDomainEvent>, OnCompletionStreakBrokenDomainEventWriteIntegrationEventHandler>();
 
+            services.AddTransient<INotificationHandler<CompletionStreakIncreasedDomainEvent>, OnCompletionStreakIncreasedDomainEventCalculateResetTimeHandler>();
             services.AddTransient<INotificationHandler<CompletionStreakIncreasedDomainEvent>, OnCompletionStreakIncreasedDomainEventWriteIntegrationEventHandler>();
 
             return services;

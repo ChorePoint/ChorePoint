@@ -36,4 +36,9 @@ public class KidChore : EntityBase
 
         AddDomainEvent(new CompletionStreakBrokenDomainEvent(this));
     }
+
+    public void UpdateCompletionStreakResetsAt(DateTimeOffset now)
+    {
+        CompletionStreakResetsAt = now.UtcDateTime;
+    }
 }
