@@ -115,6 +115,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, IMediator medi
             entity.Property(k => k.Avatar).HasMaxLength(10);
         });
 
+        modelBuilder.Entity<KidChore>(entity => entity.Property(kc => kc.ResetJobId).HasMaxLength(100));
+
         modelBuilder.Entity<LoginCode>(entity =>
         {
             // EF cannot find 'KidId' as a primary key by convention

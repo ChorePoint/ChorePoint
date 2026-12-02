@@ -10,8 +10,8 @@ public class KidChore : EntityBase
     public DayOfWeek? DueDay { get; set; }
     public bool IsVisible { get; set; }
     public int CompletionStreak { get; set; }
-    public DateTime? StreakLastUpdated { get; set; }
-
+    public DateTime? CompletionStreakResetsAt { get; set; }
+    public string? ResetJobId { get; set; } = string.Empty;
 
     public static KidChore Create(int kidId, DayOfWeek? dueDay, bool isVisible)
     {
@@ -23,10 +23,9 @@ public class KidChore : EntityBase
         };
     }
 
-    public void IncreaseCompletionStreak(DateTime now)
+    public void IncreaseCompletionStreak()
     {
         CompletionStreak++;
-        StreakLastUpdated = now;
 
         AddDomainEvent(new CompletionStreakIncreasedDomainEvent(this));
     }

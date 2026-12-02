@@ -14,6 +14,6 @@ public static class ChoreSubmissionReviewService
         }
 
         kid.AddPoints(chore.Points);
-        kidChore.IncreaseCompletionStreak(now);
+        kidChore.IncreaseCompletionStreak();
     }
 }
