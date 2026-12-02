@@ -37,8 +37,15 @@ public class KidChore : EntityBase
         AddDomainEvent(new CompletionStreakBrokenDomainEvent(this));
     }
 
-    public void UpdateCompletionStreakResetsAt(DateTimeOffset now)
+    public void UpdateCompletionStreakResetsAt(string ianaTimeZone)
     {
-        CompletionStreakResetsAt = now.UtcDateTime;
+        var timeZoneInfo = TimeZoneInfo.FindSystemTimeZoneById(ianaTimeZone);
+        var currentTimeInTimeZone = TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, timeZoneInfo);
+        var tomorrowTimeInTimeZone = currentTimeInTimeZone.AddDays(1);
+
+        var midnightTomorrowInTimeZone = new DateTimeOffset(tomorrowTimeInTimeZone.Year, tomorrowTimeInTimeZone.Month,
+            tomorrowTimeInTimeZone.Day, 0, 0, 0, 0, tomorrowTimeInTimeZone.Offset);
+
+        CompletionStreakResetsAt = midnightTomorrowInTimeZone.UtcDateTime;
     }
 }

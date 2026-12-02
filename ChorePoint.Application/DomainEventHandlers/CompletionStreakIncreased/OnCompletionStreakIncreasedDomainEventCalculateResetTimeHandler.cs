@@ -33,11 +33,6 @@ public class OnCompletionStreakIncreasedDomainEventCalculateResetTimeHandler(IAp
             .SingleOrDefaultAsync(cancellationToken)
         ?? ParentSettings.DefaultTimeZone;
 
-        var timeZoneInfo = TimeZoneInfo.FindSystemTimeZoneById(ianaTimeZone);
-        var currentTimeInTimeZone = TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, timeZoneInfo);
-        var midnightTomorrowInTimeZone = new DateTimeOffset(currentTimeInTimeZone.Year, currentTimeInTimeZone.Month,
-            currentTimeInTimeZone.Day + 1, 0, 0, 0, 0, currentTimeInTimeZone.Offset);
-
-        kidChore.UpdateCompletionStreakResetsAt(midnightTomorrowInTimeZone);
+        kidChore.UpdateCompletionStreakResetsAt(ianaTimeZone);
     }
 }
