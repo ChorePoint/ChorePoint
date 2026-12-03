@@ -1,4 +1,5 @@
 using ChorePoint.Domain.Entities;
+using ChorePoint.Domain.Enums;
 
 namespace ChorePoint.Domain.Services;
 
@@ -14,6 +15,9 @@ public static class ChoreSubmissionReviewService
         }
 
         kid.AddPoints(chore.Points);
-        kidChore.IncreaseCompletionStreak();
+        if (chore.Frequency is not ChoreFrequency.Bonus)
+        {
+            kidChore.IncreaseCompletionStreak();
+        }
     }
 }

@@ -1,4 +1,6 @@
 using ChorePoint.Domain.DomainEventModels;
+using ChorePoint.Domain.Enums;
+using ChorePoint.Domain.Exceptions;
 
 namespace ChorePoint.Domain.Entities;
 
@@ -37,15 +39,21 @@ public class KidChore : EntityBase
         AddDomainEvent(new CompletionStreakBrokenDomainEvent(this));
     }
 
-    public void UpdateCompletionStreakResetsAt(string ianaTimeZone)
+    public void UpdateCompletionStreakResetsAt(string ianaTimeZone, ChoreFrequency frequency)
     {
         var timeZoneInfo = TimeZoneInfo.FindSystemTimeZoneById(ianaTimeZone);
         var currentTimeInTimeZone = TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, timeZoneInfo);
-        var tomorrowTimeInTimeZone = currentTimeInTimeZone.AddDays(1);
 
-        var midnightTomorrowInTimeZone = new DateTimeOffset(tomorrowTimeInTimeZone.Year, tomorrowTimeInTimeZone.Month,
-            tomorrowTimeInTimeZone.Day, 0, 0, 0, 0, tomorrowTimeInTimeZone.Offset);
+        var frequencyOffsetTimeInTimeZone = frequency switch
+        {
+            ChoreFrequency.Daily => currentTimeInTimeZone.AddDays(1),
+            ChoreFrequency.Weekly => currentTimeInTimeZone.AddDays(7),
+            _ => throw new DomainException("Updating CompletionStreakResetsAt can only be done with a ChoreFrequency of Daily or Weekly"),
+        };
 
-        CompletionStreakResetsAt = midnightTomorrowInTimeZone.UtcDateTime;
+        var midnightResetTimeInTimeZone = new DateTimeOffset(frequencyOffsetTimeInTimeZone.Year, frequencyOffsetTimeInTimeZone.Month,
+            frequencyOffsetTimeInTimeZone.Day, 0, 0, 0, 0, frequencyOffsetTimeInTimeZone.Offset);
+
+        CompletionStreakResetsAt = midnightResetTimeInTimeZone.UtcDateTime;
     }
 }
