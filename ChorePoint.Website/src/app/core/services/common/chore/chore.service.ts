@@ -33,4 +33,10 @@ export class CommonChoreService {
       catchError((err) => (err.status === 404 ? of([]) : throwError(() => err))),
     );
   }
+
+  getDueToday$() {
+    return this.http
+      .get<ApiGetResponse<Chore[]>>(`${this.baseUrl}/kid/today`)
+      .pipe(map((res) => res.data));
+  }
 }
