@@ -10,7 +10,7 @@ using ChoreSubmissionE = ChorePoint.Domain.Entities.ChoreSubmission;
 
 namespace ChorePoint.Application.Handlers.ChoreSubmission.CompleteChore;
 
-public class CompleteChoreHandler(IAppDbContext context, IParentContextService parentContextService, IKidContextService kidContextService) : IRequestHandler<CompleteChoreCommand>
+public class CompleteChoreHandler(IAppDbContext context, IKidContextService kidContextService) : IRequestHandler<CompleteChoreCommand>
 {
     public async Task Handle(CompleteChoreCommand request, CancellationToken cancellationToken)
     {
@@ -21,10 +21,12 @@ public class CompleteChoreHandler(IAppDbContext context, IParentContextService p
             throw new NotFoundException($"No chore exists with ID [{request.ChoreId}]");
         }
 
-        var parentId = parentContextService.GetParentId();
-        AuthorisationHelper.EnsureParentOwnsResource(chore.ParentId, parentId);
+        var kidId = kidContextService.GetKidId();
 
-        var kidId = request.KidId ?? kidContextService.GetKidId();
+        if (chore.KidChores.FirstOrDefault(kc => kc.KidId.Equals(kidId)) != null)
+        {
+            throw new UnauthorizedAccessException($"Kid does not own chore with ID [{request.ChoreId}]");
+        }
 
         var latestSubmission = await context.ChoreSubmissions
             .Where(cs => cs.ChoreId.Equals(request.ChoreId))
@@ -40,6 +42,8 @@ public class CompleteChoreHandler(IAppDbContext context, IParentContextService p
 
         var newSubmission = chore.CreateSubmission(kidId, now);
         await context.ChoreSubmissions.AddAsync(newSubmission, cancellationToken);
+
+        var parentId = chore.ParentId;
 
         var autoApproveChore = await context.ParentSettings
             .Where(ps => ps.ParentId.Equals(parentId))

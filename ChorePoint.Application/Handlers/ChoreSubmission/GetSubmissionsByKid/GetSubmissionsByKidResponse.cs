@@ -2,9 +2,9 @@ using ChorePoint.Domain.Enums;
 
 using ChoreE = ChorePoint.Domain.Entities.Chore;
 
-namespace ChorePoint.Application.Handlers.ChoreSubmission.GetLatestSubmissionByKid;
+namespace ChorePoint.Application.Handlers.ChoreSubmission.GetSubmissionsByKid;
 
-public record GetLatestSubmissionByKidResponse(
+public record GetSubmissionsByKidResponse(
     int ChoreSubmissionId,
     string? ReviewNotes,
     ChoreApprovalStatus ApprovalStatus,
