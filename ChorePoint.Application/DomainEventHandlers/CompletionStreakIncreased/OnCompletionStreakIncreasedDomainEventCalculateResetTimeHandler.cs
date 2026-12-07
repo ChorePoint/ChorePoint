@@ -1,6 +1,7 @@
 using ChorePoint.Application.Interfaces;
 using ChorePoint.Domain.DomainEventModels;
 using ChorePoint.Domain.Entities;
+using ChorePoint.Domain.Enums;
 using ChorePoint.Domain.Exceptions;
 
 using MediatR;
@@ -22,7 +23,7 @@ public class OnCompletionStreakIncreasedDomainEventCalculateResetTimeHandler(IAp
                 .Select(k => k.ParentId)
                 .SingleAsync(cancellationToken);
         }
-        catch (ArgumentNullException)
+        catch (InvalidOperationException)
         {
             throw new NotFoundException($"ParentId for Kid with ID [{kidChore.KidId}] does not exist");
         }
@@ -33,6 +34,19 @@ public class OnCompletionStreakIncreasedDomainEventCalculateResetTimeHandler(IAp
             .SingleOrDefaultAsync(cancellationToken)
         ?? ParentSettings.DefaultTimeZone;
 
-        kidChore.UpdateCompletionStreakResetsAt(ianaTimeZone);
+        ChoreFrequency frequency;
+        try
+        {
+            frequency = await context.Chores
+                .Where(c => c.ChoreId.Equals(kidChore.ChoreId))
+                .Select(c => c.Frequency)
+                .SingleAsync(cancellationToken);
+        }
+        catch (InvalidOperationException)
+        {
+            throw new NotFoundException($"Frequency for Chore with ID [{kidChore.ChoreId}] does not exist");
+        }
+
+        kidChore.UpdateCompletionStreakResetsAt(ianaTimeZone, frequency);
     }
 }

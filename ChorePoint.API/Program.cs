@@ -24,7 +24,7 @@ try
     builder.AddDatabase();
     builder.AddEventBusPublishing();
     builder.AddCaching();
-    builder.AddHangfire();
+    builder.AddHangfire(ApplicationExtensions.ApiHangfireQueueName);
     builder.AddApplication();
 
     var services = builder.Services;

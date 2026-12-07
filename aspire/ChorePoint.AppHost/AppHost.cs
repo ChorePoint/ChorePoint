@@ -123,7 +123,7 @@ try
         .WithMigrationsProject("../../ChorePoint.Infrastructure/ChorePoint.Infrastructure.csproj");
 
     var completionStreakBreakerService = builder
-        .AddDotnetProject("completion-streak-breaker-service", "../../services/ChorePoint.CompletionStreakBreakerService/ChorePoint.CompletionStreakBreakerService.csproj")
+        .AddDotnetProject("completion-streak-reset-service", "../../services/ChorePoint.CompletionStreakResetService/ChorePoint.CompletionStreakResetService.csproj")
         .WithHttpHealthCheck("/health")
         .WithEnvironment("Database__EnableSensitiveLogging", sensitiveDatabaseLogging)
         .WithEnvironment("EventBus__ConsumerDuplicateDetectionWindowInSeconds", consumerDuplicateDetectionWindowInSeconds)
@@ -137,8 +137,6 @@ try
         .WithReference(rabbitMq)
         .WaitFor(redis)
         .WaitFor(rabbitMq);
-
-    completionStreakBreakerService.WithUrl("/hangfire", "Hangfire");
 
     if (enableMigrationServiceValue)
     {

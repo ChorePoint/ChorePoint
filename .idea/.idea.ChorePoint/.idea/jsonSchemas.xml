@@ -30,10 +30,10 @@
                     <option name="path" value="services/ChorePoint.MigrationService/appsettings.Development.json" />
                   </Item>
                   <Item>
-                    <option name="path" value="services/ChorePoint.CompletionStreakBreakerService/appsettings.json" />
+                    <option name="path" value="services/ChorePoint.CompletionStreakResetService/appsettings.json" />
                   </Item>
                   <Item>
-                    <option name="path" value="services/ChorePoint.CompletionStreakBreakerService/appsettings.Development.json" />
+                    <option name="path" value="services/ChorePoint.CompletionStreakResetService/appsettings.Development.json" />
                   </Item>
                 </list>
               </option>

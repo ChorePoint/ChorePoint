@@ -13,7 +13,7 @@ public class KidChore : EntityBase
     public bool IsVisible { get; set; }
     public int CompletionStreak { get; set; }
     public DateTime? CompletionStreakResetsAt { get; set; }
-    public string? ResetJobId { get; set; } = string.Empty;
+    public string? ResetJobId { get; set; }
 
     public static KidChore Create(int kidId, DayOfWeek? dueDay, bool isVisible)
     {
@@ -35,6 +35,8 @@ public class KidChore : EntityBase
     public void ResetCompletionStreak()
     {
         CompletionStreak = 0;
+        CompletionStreakResetsAt = null;
+        ResetJobId = null;
 
         AddDomainEvent(new CompletionStreakBrokenDomainEvent(this));
     }
@@ -46,8 +48,8 @@ public class KidChore : EntityBase
 
         var frequencyOffsetTimeInTimeZone = frequency switch
         {
-            ChoreFrequency.Daily => currentTimeInTimeZone.AddDays(1),
-            ChoreFrequency.Weekly => currentTimeInTimeZone.AddDays(7),
+            ChoreFrequency.Daily => currentTimeInTimeZone.AddDays(2),
+            ChoreFrequency.Weekly => currentTimeInTimeZone.AddDays(8),
             _ => throw new DomainException("Updating CompletionStreakResetsAt can only be done with a ChoreFrequency of Daily or Weekly"),
         };
 

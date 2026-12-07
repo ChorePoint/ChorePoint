@@ -18,6 +18,7 @@ public class OnLoginCodeCreatedDomainEventScheduleDeletionJobHandler(IBackground
     {
         var loginCode = domainEvent.LoginCode;
         backgroundJobClient.Schedule<ILoginCodeDeletionJob>(
+            ApplicationExtensions.ApiHangfireQueueName,
             j => j.StartLoginCodeDeletionJob(loginCode.KidId, cancellationToken),
             TimeSpan.FromMinutes(_apiOptions.KidLoginCodeTimeout)
         );

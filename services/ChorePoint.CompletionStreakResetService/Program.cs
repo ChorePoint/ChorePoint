@@ -1,9 +1,8 @@
 using ChorePoint.Application;
-using ChorePoint.CompletionStreakBreakerService.Consumers;
+using ChorePoint.Application.HangfireJobs;
+using ChorePoint.CompletionStreakResetService.Consumers;
 using ChorePoint.Infrastructure.BuilderExtensions;
 using ChorePoint.ServiceDefaults;
-
-using Hangfire;
 
 using MassTransit;
 
@@ -12,7 +11,7 @@ using Serilog.Sinks.SystemConsole.Themes;
 
 Log.Logger = new LoggerConfiguration().WriteTo.Console(theme: AnsiConsoleTheme.Code).CreateBootstrapLogger();
 
-Log.Information("Time to start breaking these streaks... ヽ(ﾟДﾟ)ﾉ");
+Log.Information("Time to start resetting these streaks... ヽ(ﾟДﾟ)ﾉ");
 
 try
 {
@@ -21,7 +20,7 @@ try
     builder.AddServiceDefaults();
 
     builder.AddDatabase();
-    builder.AddHangfire();
+    builder.AddHangfire(ApplicationExtensions.CompletionStreakResetServiceHangfireQueueName);
 
     static void GetConsumers(IBusRegistrationConfigurator c) => c.AddConsumer<CompletionStreakIncreasedConsumer>();
     builder.AddEventBusConsumption(GetConsumers);
@@ -31,19 +30,20 @@ try
     services.AddMediatR();
     services.AddDomainEventHandlers();
 
+    services.AddTransient<ICompletionStreakResetJob, CompletionStreakResetJob>();
+
     var app = builder.Build();
 
     app.UseSerilogRequestLoggingIfEnabled();
 
     app.MapDefaultEndpoints();
     app.UseHttpsRedirection();
-    app.UseHangfireDashboard();
 
     await app.RunAsync();
 }
 catch (Exception ex)
 {
-    Log.Fatal(ex, "ChorePoint.CompletionStreakBreakerService startup terminated unexpectedly, go check RabbitMQ... （╯°□°）╯︵( .o.)");
+    Log.Fatal(ex, "ChorePoint.CompletionStreakResetService startup terminated unexpectedly, go check RabbitMQ... （╯°□°）╯︵( .o.)");
 }
 finally
 {

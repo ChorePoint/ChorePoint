@@ -11,6 +11,8 @@ public interface IAppDbContext
     DbSet<Chore> Chores { get; }
     DbSet<ChoreSubmission> ChoreSubmissions { get; }
     DbSet<Kid> Kids { get; }
+    DbSet<KidChore> KidChores { get; }
+    DbSet<KidShopItem> KidShopItems { get; }
     DbSet<LoginCode> LoginCodes { get; }
     DbSet<Parent> Parents { get; }
     DbSet<ParentSettings> ParentSettings { get; }

@@ -17,6 +17,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, IMediator medi
     public DbSet<Chore> Chores => Set<Chore>();
     public DbSet<ChoreSubmission> ChoreSubmissions => Set<ChoreSubmission>();
     public DbSet<Kid> Kids => Set<Kid>();
+    public DbSet<KidChore> KidChores => Set<KidChore>();
+    public DbSet<KidShopItem> KidShopItems => Set<KidShopItem>();
     public DbSet<LoginCode> LoginCodes => Set<LoginCode>();
     public DbSet<Parent> Parents => Set<Parent>();
     public DbSet<ParentSettings> ParentSettings => Set<ParentSettings>();

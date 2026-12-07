@@ -5,26 +5,19 @@ using Microsoft.Extensions.Logging;
 
 namespace ChorePoint.Application.HangfireJobs;
 
-internal interface ICompletionStreakResetJob
+public interface ICompletionStreakResetJob
 {
     Task StartCompletionStreakResetJob(int kidId, int choreId, CancellationToken cancellationToken);
 }
 
-internal sealed partial class CompletionStreakResetJob(IAppDbContext context, ILogger<CompletionStreakResetJob> logger) : ICompletionStreakResetJob
+public sealed partial class CompletionStreakResetJob(IAppDbContext context, ILogger<CompletionStreakResetJob> logger) : ICompletionStreakResetJob
 {
     public async Task StartCompletionStreakResetJob(int kidId, int choreId, CancellationToken cancellationToken)
     {
-        var kid = await context.Kids
-            .Include(k => k.KidChores)
-            .SingleOrDefaultAsync(k => k.KidId.Equals(kidId), cancellationToken);
-
-        if (kid is null)
-        {
-            LogKidNotFound(kidId);
-            return;
-        }
-
-        var kidChore = kid.KidChores.SingleOrDefault(kc => kc.ChoreId.Equals(choreId));
+        var kidChore = await context.KidChores
+            .Where(kc => kc.KidId.Equals(kidId))
+            .Where(kc => kc.ChoreId.Equals(choreId))
+            .SingleOrDefaultAsync(cancellationToken);
 
         if (kidChore is null)
         {
@@ -36,9 +29,6 @@ internal sealed partial class CompletionStreakResetJob(IAppDbContext context, IL
 
         await context.SaveChangesAsync(cancellationToken);
     }
-
-    [LoggerMessage(LogLevel.Information, "No kid found with ID [{KidId}] during completion streak reset job")]
-    partial void LogKidNotFound(int kidId);
 
     [LoggerMessage(LogLevel.Information, "No chore with ID [{ChoreId}] found assigned to kid with ID [{KidId}] during completion streak reset job")]
     partial void LogKidChoreNotFound(int choreId, int kidId);

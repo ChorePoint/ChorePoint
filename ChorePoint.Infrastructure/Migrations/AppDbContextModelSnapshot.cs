@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261202212505_AddCompletionStreakResetsAtAndResetJobIdToKidChore";
+    public override string LastMigrationId => "20261204215024_AddKidChoreAndKidShopItemAsDbSets";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -254,7 +254,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("KidId");
 
-                b.ToTable("KidChore");
+                b.ToTable("KidChores");
             });
 
         modelBuilder.Entity("ChorePoint.Domain.Entities.KidShopItem", b =>
@@ -281,7 +281,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("ShopItemId");
 
-                b.ToTable("KidShopItem");
+                b.ToTable("KidShopItems");
             });
 
         modelBuilder.Entity("ChorePoint.Domain.Entities.LoginCode", b =>

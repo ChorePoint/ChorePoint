@@ -5,6 +5,6 @@
   <Project Path="ChorePoint.Infrastructure/ChorePoint.Infrastructure.csproj" />
   <Project Path="aspire/ChorePoint.AppHost/ChorePoint.AppHost.csproj" />
   <Project Path="aspire/ChorePoint.ServiceDefaults/ChorePoint.ServiceDefaults.csproj" />
-  <Project Path="services/ChorePoint.CompletionStreakBreakerService/ChorePoint.CompletionStreakBreakerService.csproj" />
   <Project Path="services/ChorePoint.MigrationService/ChorePoint.MigrationService.csproj" />
+  <Project Path="services\ChorePoint.CompletionStreakResetService\ChorePoint.CompletionStreakResetService.csproj" />
 </Solution>

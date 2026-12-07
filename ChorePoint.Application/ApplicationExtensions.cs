@@ -46,6 +46,9 @@ namespace ChorePoint.Application;
 
 public static class ApplicationExtensions
 {
+    public const string ApiHangfireQueueName = "api";
+    public const string CompletionStreakResetServiceHangfireQueueName = "completion-streak-reset-service";
+
     public static IHostApplicationBuilder AddApplication(this IHostApplicationBuilder builder)
     {
         var services = builder.Services;
