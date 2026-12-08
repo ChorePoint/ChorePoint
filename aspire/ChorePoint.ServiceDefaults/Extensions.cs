@@ -24,7 +24,17 @@ public static class Extensions
 
     extension(WebApplication app)
     {
-        public WebApplication MapDefaultEndpoints()
+        public WebApplication UseWebApplicationDefaults()
+        {
+            app.UseSerilogRequestLoggingIfEnabled();
+            app.MapDefaultEndpoints();
+
+            app.UseHttpsRedirection();
+
+            return app;
+        }
+
+        private WebApplication MapDefaultEndpoints()
         {
             var healthChecks = app.MapGroup("");
 
@@ -45,7 +55,7 @@ public static class Extensions
             return app;
         }
 
-        public WebApplication UseSerilogRequestLoggingIfEnabled()
+        private WebApplication UseSerilogRequestLoggingIfEnabled()
         {
             var serilogRequestLoggingOptions = app.Configuration.GetSection(SerilogRequestLoggingOptions.ConfigurationSectionName).Get<SerilogRequestLoggingOptions>()
                                  ?? throw new InvalidOperationException("SerilogRequestLogging options could not be populated correctly");

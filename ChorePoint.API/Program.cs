@@ -35,25 +35,22 @@ try
 
     services.AddControllers();
     services.AddHttpContextAccessor();
-    services.AddScalar();
 
+    services.AddScalar();
     services.AddExceptionHandler();
     services.AddGlobalRateLimiter();
 
     var app = builder.Build();
 
-    app.UseSerilogRequestLoggingIfEnabled();
-
-    app.MapControllers();
-    app.MapDefaultEndpoints();
-    app.UseScalar();
+    app.UseWebApplicationDefaults();
 
     app.UseAuthentication();
     app.UseAuthorization();
+    app.MapControllers();
 
+    app.UseScalar();
     app.UseExceptionHandler();
     app.UseRateLimiter();
-    app.UseHttpsRedirection();
     app.UseHangfireDashboard();
 
     await app.RunAsync();

@@ -34,10 +34,7 @@ try
 
     var app = builder.Build();
 
-    app.UseSerilogRequestLoggingIfEnabled();
-
-    app.MapDefaultEndpoints();
-    app.UseHttpsRedirection();
+    app.UseWebApplicationDefaults();
 
     await app.RunAsync();
 }
