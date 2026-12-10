@@ -2,7 +2,7 @@ using Riok.Mapperly.Abstractions;
 
 using ChoreSubmissionE = ChorePoint.Domain.Entities.ChoreSubmission;
 
-namespace ChorePoint.Application.Handlers.ChoreSubmission.GetSubmissionsByKid;
+namespace ChorePoint.Application.RequestHandlers.ChoreSubmission.GetSubmissionsByKid;
 
 [Mapper]
 public partial class GetSubmissionsByKidMapper

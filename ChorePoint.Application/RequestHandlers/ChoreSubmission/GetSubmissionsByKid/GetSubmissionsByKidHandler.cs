@@ -1,17 +1,13 @@
-using ChorePoint.Application.Authorisation;
-using ChorePoint.Application.Handlers.ChoreSubmission.GetSubmissionsByKid;
+using ChorePoint.Application.Extensions;
 using ChorePoint.Application.Interfaces;
 using ChorePoint.Domain.Enums;
 using ChorePoint.Domain.Exceptions;
-using ChorePoint.Domain.Extensions;
 
 using MediatR;
 
-using ChoreSubmissionE = ChorePoint.Domain.Entities.ChoreSubmission;
-
 using Microsoft.EntityFrameworkCore;
 
-namespace ChorePoint.Application.Handlers.ChoreSubmission.GetSubmissionsByKid;
+namespace ChorePoint.Application.RequestHandlers.ChoreSubmission.GetSubmissionsByKid;
 
 public class GetSubmissionsByKidHandler(IAppDbContext context, IKidContextService kidContextService)
     : IRequestHandler<GetSubmissionsByKidQuery, IReadOnlyList<GetSubmissionsByKidResponse>>

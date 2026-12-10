@@ -1,7 +1,7 @@
 using ChorePoint.Domain.Entities;
 using ChorePoint.Domain.Enums;
 
-namespace ChorePoint.Application.Handlers.Chore.GetChoresToCompleteTodayByKid;
+namespace ChorePoint.Application.RequestHandlers.Chore.GetChoresToCompleteTodayByKid;
 
 public record GetChoresToCompleteTodayByKidResponse(
     int ChoreId,

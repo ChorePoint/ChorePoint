@@ -34,7 +34,7 @@ public class CompleteChoreHandler(IAppDbContext context, IKidContextService kidC
         var now = DateTime.UtcNow;
         if (latestSubmission is not null)
         {
-            chore.EnsureCanBeCompleted(latestSubmission, now);
+            chore.CanBeCompleted(latestSubmission, now);
         }
 
         var newSubmission = chore.CreateSubmission(kidId, now);

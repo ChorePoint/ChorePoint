@@ -1,4 +1,4 @@
-using ChorePoint.Application.Handlers.Kid.GetKidSelf;
+using ChorePoint.Application.RequestHandlers.Kid.GetKidSelf;
 using ChorePoint.Infrastructure.Authentication;
 
 using MediatR;

@@ -1,8 +1,7 @@
-using ChorePoint.Application.Authorisation;
+using ChorePoint.Application.Extensions;
 using ChorePoint.Application.Interfaces;
 using ChorePoint.Domain.Enums;
 using ChorePoint.Domain.Exceptions;
-using ChorePoint.Domain.Extensions;
 
 using MediatR;
 
@@ -10,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 using ChoreE = ChorePoint.Domain.Entities.Chore;
 
-namespace ChorePoint.Application.Handlers.Chore.GetChoresToCompleteTodayByKid;
+namespace ChorePoint.Application.RequestHandlers.Chore.GetChoresToCompleteTodayByKid;
 
 public class GetChoresToCompleteTodayByKidHandler(IAppDbContext context, IKidContextService kidContextService)
     : IRequestHandler<GetChoresToCompleteTodayByKidQuery, IReadOnlyList<GetChoresToCompleteTodayByKidResponse>>
@@ -19,6 +18,7 @@ public class GetChoresToCompleteTodayByKidHandler(IAppDbContext context, IKidCon
     {
         var kidId = request.KidId ?? kidContextService.GetKidId();
 
+        var now = DateTime.UtcNow;
         var chores = await context.Chores
             .Include(c => c.Category)
             .Include(c => c.KidChores.Where(kc => kc.KidId.Equals(kidId)))
@@ -27,35 +27,30 @@ public class GetChoresToCompleteTodayByKidHandler(IAppDbContext context, IKidCon
                            kc.ChoreId.Equals(c.ChoreId) &&
                            ((c.Frequency == ChoreFrequency.Daily || c.Frequency == ChoreFrequency.Bonus) ||
                             c.Frequency == ChoreFrequency.Weekly &&
-                            kc.DueDay == DateTime.Now.DayOfWeek)))
+                            kc.DueDay == now.DayOfWeek)))
             .ToListAsync(cancellationToken);
 
         var choreSubmissions = await context.ChoreSubmissions
-            .Where(cs => cs.KidId == kidId)
+            .Where(cs => cs.KidId.Equals(kidId))
             .OrderByDescending(cs => cs.CreatedAt)
             .ToListAsync(cancellationToken);
 
-        List<ChoreE> filteredChores = [];
+        List<ChoreE> canBeCompletedChores = [];
         foreach (var chore in chores)
         {
-            var submission = choreSubmissions.FirstOrDefault(cs => cs.ChoreId == chore.ChoreId);
-            if (submission == null)
+            var submission = choreSubmissions.SingleOrDefault(cs => cs.ChoreId.Equals(chore.ChoreId));
+            if (submission is null || chore.CanBeCompleted(submission, now))
             {
-                filteredChores.Add(chore);
-                continue;
+                canBeCompletedChores.Add(chore);
             }
-
-            if (chore.EnsureCanBeCompleted(submission, DateTime.Now)) continue;
-
-            filteredChores.Add(chore);
         }
 
-        if (filteredChores.Empty())
+        if (canBeCompletedChores.Empty())
         {
-            throw new NotFoundException($"No chores to complete today for kid [{kidId}]");
+            throw new NotFoundException($"No chores to complete today for kid with ID [{kidId}]");
         }
 
         GetChoresToCompleteTodayByKidMapper mapper = new();
-        return mapper.ChoresToGetChoresByKidResponseList(filteredChores);
+        return mapper.ChoresToGetChoresByKidResponseList(canBeCompletedChores);
     }
 }

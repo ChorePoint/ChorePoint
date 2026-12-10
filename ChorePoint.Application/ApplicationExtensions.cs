@@ -15,8 +15,8 @@ using ChorePoint.Application.RequestHandlers.Chore.GetChoresByKid;
 using ChorePoint.Application.RequestHandlers.Chore.GetChoresByParent;
 using ChorePoint.Application.RequestHandlers.Chore.UpdateChore;
 using ChorePoint.Application.RequestHandlers.ChoreSubmission.CompleteChore;
-using ChorePoint.Application.RequestHandlers.ChoreSubmission.GetLatestSubmissionByKid;
 using ChorePoint.Application.RequestHandlers.ChoreSubmission.GetStatsByKid;
+using ChorePoint.Application.RequestHandlers.ChoreSubmission.GetSubmissionsByKid;
 using ChorePoint.Application.RequestHandlers.ChoreSubmission.GetSubmissionsByParent;
 using ChorePoint.Application.RequestHandlers.ChoreSubmission.ReviewSubmission;
 using ChorePoint.Application.RequestHandlers.Parent.CreateKid;
@@ -99,8 +99,8 @@ public static class ApplicationExtensions
             services.AddTransient<IRequestHandler<UpdateChoreCommand>, UpdateChoreHandler>();
 
             services.AddTransient<IRequestHandler<CompleteChoreCommand>, CompleteChoreHandler>();
-            services.AddTransient<IRequestHandler<GetLatestSubmissionByKidQuery, GetLatestSubmissionByKidResponse>, GetLatestSubmissionByKidHandler>();
             services.AddTransient<IRequestHandler<GetStatsByKidQuery, GetStatsByKidResponse>, GetStatsByKidHandler>();
+            services.AddTransient<IRequestHandler<GetSubmissionsByKidQuery, IReadOnlyList<GetSubmissionsByKidResponse>>, GetSubmissionsByKidHandler>();
             services.AddTransient<IRequestHandler<GetSubmissionsByParentQuery, IReadOnlyList<GetSubmissionsByParentResponse>>, GetSubmissionsByParentHandler>();
             services.AddTransient<IRequestHandler<ReviewSubmissionCommand>, ReviewSubmissionHandler>();
 

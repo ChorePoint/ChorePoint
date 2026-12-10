@@ -1,5 +1,5 @@
 using MediatR;
 
-namespace ChorePoint.Application.Handlers.Chore.GetChoresToCompleteTodayByKid;
+namespace ChorePoint.Application.RequestHandlers.Chore.GetChoresToCompleteTodayByKid;
 
 public record GetChoresToCompleteTodayByKidQuery(int? KidId) : IRequest<IReadOnlyList<GetChoresToCompleteTodayByKidResponse>>;
