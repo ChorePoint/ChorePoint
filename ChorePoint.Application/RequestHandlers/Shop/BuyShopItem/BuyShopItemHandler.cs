@@ -11,16 +11,18 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ChorePoint.Application.RequestHandlers.Shop.BuyShopItem;
 
-internal sealed class BuyShopItemHandler(IAppDbContext context, IParentContextService parentContextService, IShopOperationPolicy shopOperationPolicy)
+internal sealed class BuyShopItemHandler(IAppDbContext context, IParentContextService parentContextService, IKidContextService kidContextService, IShopOperationPolicy shopOperationPolicy)
     : IRequestHandler<BuyShopItemCommand>
 {
     public async Task Handle(BuyShopItemCommand request, CancellationToken cancellationToken)
     {
         await shopOperationPolicy.EnsureShopOperationIsValidIfKid(ShopOperationToGate.Purchasing, cancellationToken);
 
+        var kidId = request.KidId ?? kidContextService.GetKidId();
+
         var shopItem = await context.ShopItems
             .Include(si => si.KidShopItems)
-            .Where(si => si.KidShopItems.Any(ksi => ksi.KidId.Equals(request.KidId)))
+            .Where(si => si.KidShopItems.Any(ksi => ksi.KidId.Equals(kidId)))
             .SingleOrDefaultAsync(si => si.ShopItemId.Equals(request.ShopItemId), cancellationToken);
 
         if (shopItem is null)
@@ -31,7 +33,7 @@ internal sealed class BuyShopItemHandler(IAppDbContext context, IParentContextSe
         var parentId = parentContextService.GetParentId();
         AuthorisationHelper.EnsureParentOwnsResource(shopItem.ParentId, parentId);
 
-        var kidShopItem = shopItem.KidShopItems.Single(ksi => ksi.KidId.Equals(request.KidId));
+        var kidShopItem = shopItem.KidShopItems.Single(ksi => ksi.KidId.Equals(kidId));
         var kid = await context.Kids.FindAsync([kidShopItem.KidId], cancellationToken);
 
         if (kid is null)

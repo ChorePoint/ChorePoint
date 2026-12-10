@@ -1,6 +1,6 @@
 using ChorePoint.Application.RequestHandlers.ChoreSubmission.CompleteChore;
-using ChorePoint.Application.RequestHandlers.ChoreSubmission.GetLatestSubmissionByKid;
 using ChorePoint.Application.RequestHandlers.ChoreSubmission.GetStatsByKid;
+using ChorePoint.Application.RequestHandlers.ChoreSubmission.GetSubmissionsByKid;
 using ChorePoint.Application.RequestHandlers.ChoreSubmission.GetSubmissionsByParent;
 using ChorePoint.Application.RequestHandlers.ChoreSubmission.ReviewSubmission;
 using ChorePoint.Infrastructure.Authentication;
@@ -17,57 +17,72 @@ namespace ChorePoint.API.Controllers;
 [Route("api/chore/submissions")]
 public class ChoreSubmissionController(IMediator mediator) : ControllerBase
 {
-    [HttpPost("complete/{choreId:int}/{kidId:int}")]
+    [HttpPost("complete/{choreId:int}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> CompleteChore(int choreId, int kidId)
+    public async Task<IActionResult> CompleteChore(int choreId, int? kidId)
     {
-        await mediator.Send(new CompleteChoreCommand(choreId, kidId));
+        await mediator.Send(new CompleteChoreCommand(choreId));
+
+        var message = kidId == null
+            ? $"Chore with ID [{choreId}] completed successfully by logged in kid"
+            : $"Chore with ID [{choreId}] completed successfully by kid with ID [{kidId}]";
+
         return Ok(
             new
             {
                 success = true,
-                message = $"Chore with ID [{choreId}] completed successfully by kid with ID [{kidId}]"
+                message
             }
         );
     }
 
-    [HttpGet("latest/{kidId:int}")]
+    [HttpGet("stats/{kidId:int?}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> GetLatestSubmissionByKid(int kidId)
+    public async Task<IActionResult> GetStatsByKid(int? kidId)
     {
-        var result = await mediator.Send(new GetLatestSubmissionByKidQuery(kidId));
+        var result = await mediator.Send(new GetStatsByKidQuery(kidId));
+
+        var message = kidId == null
+            ? $"Logged in kid's stats retrieved successfully"
+            : $"Kid with ID [{kidId}] stats retrieved successfully";
+
         return Ok(
             new
             {
                 success = true,
-                message = $"Latest chore submission with kid ID [{kidId}] successfully retrieved",
+                message,
                 data = result
             }
         );
     }
 
-    [HttpGet("stats/{kidId:int}")]
+    [HttpGet("kid/{kidId:int?}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> GetStatsByKid(int kidId)
+    public async Task<IActionResult> GetSubmissionsByKid(int? kidId, [FromQuery] bool pending = false)
     {
-        var result = await mediator.Send(new GetStatsByKidQuery(kidId));
+        var result = await mediator.Send(new GetSubmissionsByKidQuery(kidId, pending));
+
+        var message = kidId == null
+            ? $"Chore submissions for logged in kid successfully retrieved"
+            : $"Chore submissions with kid ID [{kidId}] successfully retrieved";
+
         return Ok(
             new
             {
                 success = true,
-                message = $"Kid with ID [{kidId}] stats retrieved successfully",
+                message,
                 data = result
             }
         );
