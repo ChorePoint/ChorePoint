@@ -1,4 +1,5 @@
 using ChorePoint.Domain.Exceptions;
+using ChorePoint.Domain.Entities;
 
 namespace ChorePoint.Application.Authorisation;
 
@@ -25,6 +26,14 @@ public static class AuthorisationHelper
         if (resourceParentIds.Any(resourceParentId => resourceParentId != parentIdFromContext))
         {
             throw new ParentNotAuthorisedException(parentIdFromContext);
+        }
+    }
+
+    public static void EnsureKidOwnsChore(int kidId, Chore chore)
+    {
+        if (chore.KidChores.Any(kc => kc.KidId.Equals(kidId)))
+        {
+            throw new UnauthorizedAccessException($"Kid does not own chore with ID [{chore.ChoreId}]");
         }
     }
 }

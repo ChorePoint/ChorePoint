@@ -40,6 +40,6 @@ public class GetSubmissionsByKidHandler(IAppDbContext context, IKidContextServic
         }
 
         GetSubmissionsByKidMapper mapper = new();
-        return mapper.ChoreSubmissionToGetSubmissionsByKidResponse(submissions);
+        return mapper.ChoreSubmissionToGetSubmissionsByKidResponseList(submissions);
     }
 }

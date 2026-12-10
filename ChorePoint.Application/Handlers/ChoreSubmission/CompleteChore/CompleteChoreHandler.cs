@@ -22,11 +22,7 @@ public class CompleteChoreHandler(IAppDbContext context, IKidContextService kidC
         }
 
         var kidId = kidContextService.GetKidId();
-
-        if (chore.KidChores.FirstOrDefault(kc => kc.KidId.Equals(kidId)) != null)
-        {
-            throw new UnauthorizedAccessException($"Kid does not own chore with ID [{request.ChoreId}]");
-        }
+        AuthorisationHelper.EnsureKidOwnsChore(kidId, chore);
 
         var latestSubmission = await context.ChoreSubmissions
             .Where(cs => cs.ChoreId.Equals(request.ChoreId))
@@ -44,7 +40,6 @@ public class CompleteChoreHandler(IAppDbContext context, IKidContextService kidC
         await context.ChoreSubmissions.AddAsync(newSubmission, cancellationToken);
 
         var parentId = chore.ParentId;
-
         var autoApproveChore = await context.ParentSettings
             .Where(ps => ps.ParentId.Equals(parentId))
             .Select(ps => ps.AutoApproveChores)

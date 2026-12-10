@@ -7,13 +7,13 @@ using ChoreE = ChorePoint.Domain.Entities.Chore;
 namespace ChorePoint.Application.Handlers.Chore.GetChoresToCompleteTodayByKid;
 
 [Mapper]
-public partial class GetChoresByKidMapper
+public partial class GetChoresToCompleteTodayByKidMapper
 {
     public partial IReadOnlyList<GetChoresToCompleteTodayByKidResponse> ChoresToGetChoresByKidResponseList(IReadOnlyList<ChoreE> chores);
 
     [MapProperty(nameof(ChoreE.KidChores), nameof(GetChoresToCompleteTodayByKidResponse.DueDay))]
     [MapProperty(nameof(ChoreE.KidChores), nameof(GetChoresToCompleteTodayByKidResponse.IsVisible))]
-    private partial GetChoresToCompleteTodayByKidResponse ChoreToGetChoresByKidResponse(ChoreE chore);
+    private partial GetChoresToCompleteTodayByKidResponse ChoreToGetChoresToCompleteTodayByKidResponse(ChoreE chore);
 
     [UserMapping]
     private static DayOfWeek? KidChoresToDueDay(ICollection<KidChore> kidChores)

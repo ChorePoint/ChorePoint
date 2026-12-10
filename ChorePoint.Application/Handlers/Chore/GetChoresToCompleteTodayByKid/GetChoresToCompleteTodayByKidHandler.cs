@@ -22,7 +22,12 @@ public class GetChoresToCompleteTodayByKidHandler(IAppDbContext context, IKidCon
         var chores = await context.Chores
             .Include(c => c.Category)
             .Include(c => c.KidChores.Where(kc => kc.KidId.Equals(kidId)))
-            .Where(c => c.KidChores.Any(kc => kc.KidId.Equals(kidId) && kc.ChoreId == c.ChoreId && ((c.Frequency == ChoreFrequency.Daily || c.Frequency == ChoreFrequency.Bonus) || c.Frequency == ChoreFrequency.Weekly && kc.DueDay == DateTime.Now.DayOfWeek)))
+            .Where(c => c.KidChores
+                .Any(kc => kc.KidId.Equals(kidId) &&
+                           kc.ChoreId.Equals(c.ChoreId) &&
+                           ((c.Frequency == ChoreFrequency.Daily || c.Frequency == ChoreFrequency.Bonus) ||
+                            c.Frequency == ChoreFrequency.Weekly &&
+                            kc.DueDay == DateTime.Now.DayOfWeek)))
             .ToListAsync(cancellationToken);
 
         var choreSubmissions = await context.ChoreSubmissions
@@ -31,7 +36,6 @@ public class GetChoresToCompleteTodayByKidHandler(IAppDbContext context, IKidCon
             .ToListAsync(cancellationToken);
 
         List<ChoreE> filteredChores = [];
-
         foreach (var chore in chores)
         {
             var submission = choreSubmissions.FirstOrDefault(cs => cs.ChoreId == chore.ChoreId);
@@ -41,9 +45,7 @@ public class GetChoresToCompleteTodayByKidHandler(IAppDbContext context, IKidCon
                 continue;
             }
 
-            if (chore.Frequency == ChoreFrequency.Daily && submission.CreatedAt.DayOfWeek == DateTime.Now.DayOfWeek) continue;
-            if (chore.Frequency == ChoreFrequency.Weekly && submission.CreatedAt.AddDays(7) < DateTime.Now) continue;
-            if (chore.Frequency == ChoreFrequency.Bonus) continue;
+            if (chore.EnsureCanBeCompleted(submission, DateTime.Now)) continue;
 
             filteredChores.Add(chore);
         }
@@ -53,7 +55,7 @@ public class GetChoresToCompleteTodayByKidHandler(IAppDbContext context, IKidCon
             throw new NotFoundException($"No chores to complete today for kid [{kidId}]");
         }
 
-        GetChoresByKidMapper mapper = new();
+        GetChoresToCompleteTodayByKidMapper mapper = new();
         return mapper.ChoresToGetChoresByKidResponseList(filteredChores);
     }
 }
