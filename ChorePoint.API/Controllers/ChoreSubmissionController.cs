@@ -1,6 +1,6 @@
 using ChorePoint.Application.Handlers.ChoreSubmission.CompleteChore;
-using ChorePoint.Application.Handlers.ChoreSubmission.GetLatestSubmissionByKid;
 using ChorePoint.Application.Handlers.ChoreSubmission.GetStatsByKid;
+using ChorePoint.Application.Handlers.ChoreSubmission.GetSubmissionsByKid;
 using ChorePoint.Application.Handlers.ChoreSubmission.GetSubmissionsByParent;
 using ChorePoint.Application.Handlers.ChoreSubmission.ReviewSubmission;
 using ChorePoint.Infrastructure.Authentication;
@@ -17,7 +17,7 @@ namespace ChorePoint.API.Controllers;
 [Route("api/chore/submissions")]
 public class ChoreSubmissionController(IMediator mediator) : ControllerBase
 {
-    [HttpPost("complete/{choreId:int}/{kidId:int?}")]
+    [HttpPost("complete/{choreId:int}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
@@ -25,7 +25,7 @@ public class ChoreSubmissionController(IMediator mediator) : ControllerBase
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> CompleteChore(int choreId, int? kidId)
     {
-        await mediator.Send(new CompleteChoreCommand(choreId, kidId));
+        await mediator.Send(new CompleteChoreCommand(choreId));
 
         var message = kidId == null
             ? $"Chore with ID [{choreId}] completed successfully by logged in kid"
@@ -40,19 +40,19 @@ public class ChoreSubmissionController(IMediator mediator) : ControllerBase
         );
     }
 
-    [HttpGet("latest/{kidId:int?}")]
+    [HttpGet("kid/{kidId:int?}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> GetLatestSubmissionByKid(int? kidId)
+    public async Task<IActionResult> GetSubmissionsByKid(int? kidId, [FromQuery] bool pending = false)
     {
-        var result = await mediator.Send(new GetLatestSubmissionByKidQuery(kidId));
+        var result = await mediator.Send(new GetSubmissionsByKidQuery(kidId, pending));
 
         var message = kidId == null
-            ? $"Latest chore submission for logged in kid successfully retrieved"
-            : $"Latest chore submission with kid ID [{kidId}] successfully retrieved";
+            ? $"Chore submissions for logged in kid successfully retrieved"
+            : $"Chore submissions with kid ID [{kidId}] successfully retrieved";
 
         return Ok(
             new

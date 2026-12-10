@@ -79,27 +79,21 @@ public class Chore : EntityBase
         Frequency = frequency;
     }
 
-    public void EnsureCanBeCompleted(ChoreSubmission latestSubmission, DateTime now)
+    public bool EnsureCanBeCompleted(ChoreSubmission latestSubmission, DateTime now)
     {
         switch (Frequency)
         {
             case ChoreFrequency.Daily:
-                if (latestSubmission.CompletedAt.Date == now.Date)
-                {
-                    throw new ChoreAlreadyCompletedException("Chore already completed today");
-                }
+                return latestSubmission.CompletedAt.Date != now.Date;
 
-                break;
             case ChoreFrequency.Weekly:
-                if (latestSubmission.CompletedAt.AddDays(7) > now)
-                {
-                    throw new ChoreAlreadyCompletedException("Chore already completed within the last week");
-                }
+                return !(latestSubmission.CompletedAt.AddDays(7) > now);
 
-                break;
             case ChoreFrequency.Bonus:
+                return true;
+
             default:
-                throw new DomainException($"Unexpected frequency: {Frequency}");
+                throw new ArgumentOutOfRangeException();
         }
     }
 }

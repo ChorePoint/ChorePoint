@@ -3,6 +3,7 @@ using ChorePoint.Application.Handlers.Chore.DeleteChore;
 using ChorePoint.Application.Handlers.Chore.GetChoreById;
 using ChorePoint.Application.Handlers.Chore.GetChoresByKid;
 using ChorePoint.Application.Handlers.Chore.GetChoresByParent;
+using ChorePoint.Application.Handlers.Chore.GetChoresToCompleteTodayByKid;
 using ChorePoint.Application.Handlers.Chore.UpdateChore;
 using ChorePoint.Infrastructure.Authentication;
 
@@ -58,6 +59,30 @@ public class ChoreController(IMediator mediator) : ControllerBase
             {
                 success = true,
                 message = $"Chore with ID [{choreId}] successfully retrieved",
+                data = result
+            }
+        );
+    }
+
+    [HttpGet("kid/today")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> GetChoresToCompleteTodayByKid(int? kidId)
+    {
+        var result = await mediator.Send(new GetChoresToCompleteTodayByKidQuery(kidId));
+
+        var message = kidId == null
+            ? "Chores due today for logged in kid successfully retrieved"
+            : $"Chores due today for kid with ID [{kidId}] successfully retrieved";
+
+        return Ok(
+            new
+            {
+                success = true,
+                message,
                 data = result
             }
         );
