@@ -60,25 +60,7 @@ public class Worker(IServiceProvider serviceProvider, IOptions<DatabaseOptions> 
             Email = "test.parent@dev.com",
             Password = passwordHasher.HashPassword(string.Empty, "test")
         };
-
-        ParentSettings parentSettings = new()
-        {
-            ParentId = 1,
-            AutoApproveChores = false,
-            ApprovePurchases = true,
-            RequirePhotoEvidence = false,
-            ShopOpeningDays =
-            [
-                DayOfWeek.Monday,
-                DayOfWeek.Tuesday,
-                DayOfWeek.Wednesday,
-                DayOfWeek.Thursday,
-                DayOfWeek.Friday,
-                DayOfWeek.Saturday,
-                DayOfWeek.Sunday
-            ],
-            ClosedShopOnlyGatesPurchasing = true
-        };
+        parent.AddDefaultSettings(null);
 
         Kid kidOne = new()
         {
@@ -86,7 +68,6 @@ public class Worker(IServiceProvider serviceProvider, IOptions<DatabaseOptions> 
             Name = "Billy Bob",
             Avatar = "🧒",
             Age = 12,
-            DayStreak = 2,
             LifetimePoints = 350,
             SpendablePoints = 350
         };
@@ -96,7 +77,6 @@ public class Worker(IServiceProvider serviceProvider, IOptions<DatabaseOptions> 
             Name = "Feddy Fazbear",
             Avatar = "🐻",
             Age = 6,
-            DayStreak = 0,
             LifetimePoints = 1000,
             SpendablePoints = 50
         };
@@ -106,7 +86,6 @@ public class Worker(IServiceProvider serviceProvider, IOptions<DatabaseOptions> 
             Name = "Waluigi",
             Avatar = "🧙‍♂️",
             Age = 6,
-            DayStreak = 0,
             LifetimePoints = 1000,
             SpendablePoints = 0
         };
@@ -225,7 +204,6 @@ public class Worker(IServiceProvider serviceProvider, IOptions<DatabaseOptions> 
             // Extra SaveChangesAsync() as otherwise Parent.ParentId [1] does not exist yet for foreign key constraints
             await dbContext.SaveChangesAsync(cancellationToken);
 
-            await dbContext.ParentSettings.AddAsync(parentSettings, cancellationToken);
             await dbContext.Kids.AddAsync(kidOne, cancellationToken);
             await dbContext.Kids.AddAsync(kidTwo, cancellationToken);
             await dbContext.Kids.AddAsync(kidThree, cancellationToken);

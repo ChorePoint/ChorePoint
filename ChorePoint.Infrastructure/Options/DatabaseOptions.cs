@@ -4,6 +4,6 @@ public class DatabaseOptions
 {
     public const string ConfigurationSectionName = "Database";
 
-    public bool EnableSensitiveLogging { get; set; }
-    public bool SeedTestData { get; set; }
+    public bool EnableSensitiveLogging { get; init; }
+    public bool SeedTestData { get; init; }
 }

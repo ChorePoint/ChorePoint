@@ -48,18 +48,6 @@ public class Chore : EntityBase
         };
     }
 
-    public ChoreSubmission CreateSubmission(int kidId, DateTime now)
-    {
-        return new ChoreSubmission
-        {
-            ChoreId = ChoreId,
-            ParentId = ParentId,
-            KidId = kidId,
-            ApprovalStatus = ChoreApprovalStatus.Pending,
-            CompletedAt = now
-        };
-    }
-
     public void Update(
         int? categoryId,
         string name,
@@ -79,21 +67,26 @@ public class Chore : EntityBase
         Frequency = frequency;
     }
 
-    public bool EnsureCanBeCompleted(ChoreSubmission latestSubmission, DateTime now)
+    public ChoreSubmission CreateSubmission(int kidId, DateTime now)
     {
-        switch (Frequency)
+        return new ChoreSubmission
         {
-            case ChoreFrequency.Daily:
-                return latestSubmission.CompletedAt.Date != now.Date;
+            ChoreId = ChoreId,
+            ParentId = ParentId,
+            KidId = kidId,
+            ApprovalStatus = ChoreApprovalStatus.Pending,
+            CompletedAt = now
+        };
+    }
 
-            case ChoreFrequency.Weekly:
-                return !(latestSubmission.CompletedAt.AddDays(7) > now);
-
-            case ChoreFrequency.Bonus:
-                return true;
-
-            default:
-                throw new ArgumentOutOfRangeException();
-        }
+    public bool CanBeCompleted(ChoreSubmission latestSubmission, DateTime now)
+    {
+        return Frequency switch
+        {
+            ChoreFrequency.Daily => latestSubmission.CompletedAt.Date != now.Date,
+            ChoreFrequency.Weekly => latestSubmission.CompletedAt.AddDays(7) <= now,
+            ChoreFrequency.Bonus => true,
+            _ => throw new DomainException($"Unexpected chore frequency [{Frequency}] used to calculate if chore can be completed"),
+        };
     }
 }

@@ -12,7 +12,7 @@ using Serilog.Sinks.SystemConsole.Themes;
 
 Log.Logger = new LoggerConfiguration().WriteTo.Console(theme: AnsiConsoleTheme.Code).CreateBootstrapLogger();
 
-Log.Information("Starting ChorePoint.API.csproj ≧◡≦");
+Log.Information("Starting ChorePoint.API ≧◡≦");
 
 try
 {
@@ -22,32 +22,35 @@ try
 
     builder.AddAuthentication();
     builder.AddDatabase();
+    builder.AddEventBusPublishing();
     builder.AddCaching();
-    builder.AddHangfire();
+    builder.AddHangfire(ApplicationExtensions.ApiHangfireQueueName);
     builder.AddApplication();
 
     var services = builder.Services;
 
+    services.AddMediatR();
+    services.AddRequestHandlers();
+    services.AddDomainEventHandlers();
+
     services.AddControllers();
     services.AddHttpContextAccessor();
-    services.AddScalar();
 
+    services.AddScalar();
     services.AddExceptionHandler();
     services.AddGlobalRateLimiter();
 
     var app = builder.Build();
 
-    app.MapControllers();
-    app.MapDefaultEndpoints();
-    app.UseScalar();
+    app.UseWebApplicationDefaults();
 
     app.UseAuthentication();
     app.UseAuthorization();
+    app.MapControllers();
 
+    app.UseScalar();
     app.UseExceptionHandler();
     app.UseRateLimiter();
-    app.UseSerilogRequestLogging();
-    app.UseHttpsRedirection();
     app.UseHangfireDashboard();
 
     await app.RunAsync();
@@ -55,7 +58,7 @@ try
 // See https://github.com/dotnet/efcore/issues/29923
 catch (Exception ex) when (ex is not HostAbortedException && ex.Source is not "Microsoft.EntityFrameworkCore.Design")
 {
-    Log.Fatal(ex, "ChorePoint.API.csproj startup terminated unexpectedly! (╯'□')╯︵ ┻━┻");
+    Log.Fatal(ex, "ChorePoint.API startup terminated unexpectedly! (╯'□')╯︵ ┻━┻");
 }
 finally
 {

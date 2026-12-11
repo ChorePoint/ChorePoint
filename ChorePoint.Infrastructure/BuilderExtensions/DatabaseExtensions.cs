@@ -1,4 +1,4 @@
-using ChorePoint.Application.Interfaces;
+using ChorePoint.Contracts.Interfaces;
 using ChorePoint.Infrastructure.Options;
 
 using Microsoft.EntityFrameworkCore;
@@ -15,12 +15,15 @@ public static class DatabaseExtensions
         var databaseOptions = builder.Configuration.GetSection(DatabaseOptions.ConfigurationSectionName).Get<DatabaseOptions>()
                           ?? throw new InvalidOperationException("Database options could not be populated correctly");
 
-        Action<DbContextOptionsBuilder>? optionsBuilder = null;
+        // No DbContext pooling due to issue with scopes when using IMediator from AppDbContext.cs
+        Action<DbContextOptionsBuilder> optionsBuilder = options =>
+            options.UseNpgsql(builder.Configuration.GetConnectionString("database-connection"));
         if (databaseOptions.EnableSensitiveLogging)
         {
-            optionsBuilder = options => options.EnableSensitiveDataLogging();
+            optionsBuilder += options => options.EnableSensitiveDataLogging();
         }
-        builder.AddNpgsqlDbContext<AppDbContext>("database-connection", configureDbContextOptions: optionsBuilder);
+        builder.Services.AddDbContext<AppDbContext>(optionsBuilder);
+        builder.EnrichNpgsqlDbContext<AppDbContext>();
 
         var services = builder.Services;
 

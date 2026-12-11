@@ -1,8 +1,8 @@
-using ChorePoint.Application.Handlers.ChoreSubmission.CompleteChore;
-using ChorePoint.Application.Handlers.ChoreSubmission.GetStatsByKid;
-using ChorePoint.Application.Handlers.ChoreSubmission.GetSubmissionsByKid;
-using ChorePoint.Application.Handlers.ChoreSubmission.GetSubmissionsByParent;
-using ChorePoint.Application.Handlers.ChoreSubmission.ReviewSubmission;
+using ChorePoint.Application.RequestHandlers.ChoreSubmission.CompleteChore;
+using ChorePoint.Application.RequestHandlers.ChoreSubmission.GetStatsByKid;
+using ChorePoint.Application.RequestHandlers.ChoreSubmission.GetSubmissionsByKid;
+using ChorePoint.Application.RequestHandlers.ChoreSubmission.GetSubmissionsByParent;
+using ChorePoint.Application.RequestHandlers.ChoreSubmission.ReviewSubmission;
 using ChorePoint.Infrastructure.Authentication;
 
 using MediatR;
@@ -40,30 +40,6 @@ public class ChoreSubmissionController(IMediator mediator) : ControllerBase
         );
     }
 
-    [HttpGet("kid/{kidId:int?}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
-    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> GetSubmissionsByKid(int? kidId, [FromQuery] bool pending = false)
-    {
-        var result = await mediator.Send(new GetSubmissionsByKidQuery(kidId, pending));
-
-        var message = kidId == null
-            ? $"Chore submissions for logged in kid successfully retrieved"
-            : $"Chore submissions with kid ID [{kidId}] successfully retrieved";
-
-        return Ok(
-            new
-            {
-                success = true,
-                message,
-                data = result
-            }
-        );
-    }
-
     [HttpGet("stats/{kidId:int?}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
@@ -77,6 +53,30 @@ public class ChoreSubmissionController(IMediator mediator) : ControllerBase
         var message = kidId == null
             ? $"Logged in kid's stats retrieved successfully"
             : $"Kid with ID [{kidId}] stats retrieved successfully";
+
+        return Ok(
+            new
+            {
+                success = true,
+                message,
+                data = result
+            }
+        );
+    }
+
+    [HttpGet("kid/{kidId:int?}")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> GetSubmissionsByKid(int? kidId, [FromQuery] bool pending = false)
+    {
+        var result = await mediator.Send(new GetSubmissionsByKidQuery(kidId, pending));
+
+        var message = kidId == null
+            ? $"Chore submissions for logged in kid successfully retrieved"
+            : $"Chore submissions with kid ID [{kidId}] successfully retrieved";
 
         return Ok(
             new

@@ -1,6 +1,6 @@
 using System.Text;
 
-using ChorePoint.Application.Interfaces;
+using ChorePoint.Contracts.Interfaces;
 using ChorePoint.Infrastructure.Authentication;
 using ChorePoint.Infrastructure.Options;
 
@@ -21,8 +21,7 @@ public static class AuthenticationExtensions
 
         services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
         services.AddScoped<IKidLoginCodeGenerator, KidLoginCodeGenerator>();
-        services.AddScoped<IParentContextService, ParentContextService>();
-        services.AddScoped<IKidContextService, KidContextService>();
+        services.AddScoped<IIdentityService, IdentityService>();
         services.AddScoped<IPasswordHasher<string>, PasswordHasher<string>>();
 
         var authOptions = builder.Configuration.GetSection(AuthenticationOptions.ConfigurationSectionName).Get<AuthenticationOptions>()

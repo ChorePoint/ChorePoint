@@ -19,7 +19,7 @@ public static class RedisExtensions
 
     extension(IHostApplicationBuilder builder)
     {
-        public IHostApplicationBuilder AddHangfire()
+        public IHostApplicationBuilder AddHangfire(string queueName)
         {
             var redisConnectionString = builder.Configuration.GetConnectionString("redis")
                                         ?? throw new InvalidOperationException("Redis connection string does not exist");
@@ -28,7 +28,7 @@ public static class RedisExtensions
             var services = builder.Services;
 
             services.AddHangfire(configuration => configuration.UseRedisStorage(s_redisConnection));
-            services.AddHangfireServer();
+            services.AddHangfireServer(options => options.Queues = [queueName]);
 
             return builder;
         }

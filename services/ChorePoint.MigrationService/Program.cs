@@ -1,3 +1,4 @@
+using ChorePoint.Application;
 using ChorePoint.Infrastructure.BuilderExtensions;
 using ChorePoint.MigrationService;
 using ChorePoint.ServiceDefaults;
@@ -20,15 +21,20 @@ try
 
     builder.AddDatabase();
 
-    builder.Services.AddScoped<PasswordHasher<string>>();
+    var services = builder.Services;
 
-    builder.Services.AddHostedService<Worker>();
+    // Isn't used but AppDbContext requires IMediator to be registered
+    services.AddMediatR();
+
+    services.AddScoped<PasswordHasher<string>>();
+
+    services.AddHostedService<Worker>();
 
     await builder.Build().RunAsync();
 }
 catch (Exception ex)
 {
-    Log.Fatal(ex, "ChorePoint.MigrationService.csproj startup terminated unexpectedly, silly EF (っ'-')╮=͟͟͞🍋)`-')");
+    Log.Fatal(ex, "ChorePoint.MigrationService startup terminated unexpectedly, silly EF (っ'-')╮=͟͟͞🍋)`-')");
 }
 finally
 {

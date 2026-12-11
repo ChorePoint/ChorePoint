@@ -1,0 +1,41 @@
+using ChorePoint.Application.Extensions;
+using ChorePoint.Contracts.Interfaces;
+using ChorePoint.Domain.Enums;
+using ChorePoint.Domain.Exceptions;
+
+using MediatR;
+
+using Microsoft.EntityFrameworkCore;
+
+namespace ChorePoint.Application.RequestHandlers.ChoreSubmission.GetSubmissionsByKid;
+
+public class GetSubmissionsByKidHandler(IAppDbContext context, IIdentityService identityService)
+    : IRequestHandler<GetSubmissionsByKidQuery, IReadOnlyList<GetSubmissionsByKidResponse>>
+{
+    public async Task<IReadOnlyList<GetSubmissionsByKidResponse>> Handle(GetSubmissionsByKidQuery request, CancellationToken cancellationToken)
+    {
+        var kidId = request.KidId ?? identityService.GetKidId();
+
+        var submissionsQueryable = context.ChoreSubmissions
+            .Include(cs => cs.Chore)
+            .Where(cs => cs.KidId.Equals(kidId));
+
+        if (request.Pending)
+        {
+            submissionsQueryable = submissionsQueryable
+                .Where(s => s.ApprovalStatus == ChoreApprovalStatus.Pending);
+        }
+
+        var submissions = await submissionsQueryable
+            .OrderByDescending(cs => cs.CreatedAt)
+            .ToListAsync(cancellationToken);
+
+        if (submissions.Empty())
+        {
+            throw new NotFoundException($"No submission exists for kid ID [{kidId}]");
+        }
+
+        GetSubmissionsByKidMapper mapper = new();
+        return mapper.ChoreSubmissionToGetSubmissionsByKidResponseList(submissions);
+    }
+}
