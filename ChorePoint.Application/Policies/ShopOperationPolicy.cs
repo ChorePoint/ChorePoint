@@ -11,16 +11,16 @@ internal interface IShopOperationPolicy
     Task EnsureShopOperationIsValidIfKid(ShopOperationToGate shopOperation, CancellationToken cancellationToken);
 }
 
-internal sealed class ShopOperationPolicy(IAppDbContext context, IParentContextService parentContextService) : IShopOperationPolicy
+internal sealed class ShopOperationPolicy(IAppDbContext context, IIdentityService identityService) : IShopOperationPolicy
 {
     public async Task EnsureShopOperationIsValidIfKid(ShopOperationToGate shopOperation, CancellationToken cancellationToken)
     {
-        if (parentContextService.IsParent())
+        if (identityService.IsParent())
         {
             return;
         }
 
-        var parentId = parentContextService.GetParentId();
+        var parentId = identityService.GetParentId();
         var parentSettings = await context.ParentSettings
             .Where(ps => ps.ParentId.Equals(parentId))
             .SingleOrDefaultAsync(cancellationToken);

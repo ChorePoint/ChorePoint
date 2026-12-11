@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ChorePoint.Application.RequestHandlers.Shop.NewShopItem;
 
-public class NewShopItemHandler(IAppDbContext context, IParentContextService parentContextService) : IRequestHandler<NewShopItemCommand>
+public class NewShopItemHandler(IAppDbContext context, IIdentityService identityService) : IRequestHandler<NewShopItemCommand>
 {
     public async Task Handle(NewShopItemCommand request, CancellationToken cancellationToken)
     {
@@ -20,7 +20,7 @@ public class NewShopItemHandler(IAppDbContext context, IParentContextService par
 
         AuthorisationHelper.EnsureAssignedKidIdsAreValid(resourceParentIds, assignedKidIds);
 
-        var parentId = parentContextService.GetParentId();
+        var parentId = identityService.GetParentId();
         AuthorisationHelper.EnsureOwnershipOfAllResources(resourceParentIds, parentId);
 
         var shopItem = ShopItem.Create(

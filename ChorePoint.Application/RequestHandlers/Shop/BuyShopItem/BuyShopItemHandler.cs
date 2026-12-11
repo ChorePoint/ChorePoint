@@ -11,14 +11,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ChorePoint.Application.RequestHandlers.Shop.BuyShopItem;
 
-internal sealed class BuyShopItemHandler(IAppDbContext context, IParentContextService parentContextService, IKidContextService kidContextService, IShopOperationPolicy shopOperationPolicy)
+internal sealed class BuyShopItemHandler(IAppDbContext context, IIdentityService identityService, IShopOperationPolicy shopOperationPolicy)
     : IRequestHandler<BuyShopItemCommand>
 {
     public async Task Handle(BuyShopItemCommand request, CancellationToken cancellationToken)
     {
         await shopOperationPolicy.EnsureShopOperationIsValidIfKid(ShopOperationToGate.Purchasing, cancellationToken);
 
-        var kidId = request.KidId ?? kidContextService.GetKidId();
+        var kidId = request.KidId ?? identityService.GetKidId();
 
         var shopItem = await context.ShopItems
             .Include(si => si.KidShopItems)
@@ -30,7 +30,7 @@ internal sealed class BuyShopItemHandler(IAppDbContext context, IParentContextSe
             throw new NotFoundException($"No shop item exists with ID [{request.ShopItemId}]");
         }
 
-        var parentId = parentContextService.GetParentId();
+        var parentId = identityService.GetParentId();
         AuthorisationHelper.EnsureOwnershipOfResource(shopItem.ParentId, parentId);
 
         var kidShopItem = shopItem.KidShopItems.Single(ksi => ksi.KidId.Equals(kidId));

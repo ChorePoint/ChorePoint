@@ -11,14 +11,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ChorePoint.Application.RequestHandlers.Shop.GetShopItemsByParent;
 
-internal sealed class GetShopItemsByParentHandler(IAppDbContext context, IParentContextService parentContextService, IShopOperationPolicy shopOperationPolicy)
+internal sealed class GetShopItemsByParentHandler(IAppDbContext context, IIdentityService identityService, IShopOperationPolicy shopOperationPolicy)
     : IRequestHandler<GetShopItemsByParentQuery, IReadOnlyList<GetShopItemsByParentResponse>>
 {
     public async Task<IReadOnlyList<GetShopItemsByParentResponse>> Handle(GetShopItemsByParentQuery request, CancellationToken cancellationToken)
     {
         await shopOperationPolicy.EnsureShopOperationIsValidIfKid(ShopOperationToGate.Viewing, cancellationToken);
 
-        var parentId = parentContextService.GetParentId();
+        var parentId = identityService.GetParentId();
 
         var shopItems = await context.ShopItems
             .Include(si => si.Category)

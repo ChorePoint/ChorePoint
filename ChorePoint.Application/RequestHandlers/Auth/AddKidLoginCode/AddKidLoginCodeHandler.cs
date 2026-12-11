@@ -7,7 +7,7 @@ using MediatR;
 
 namespace ChorePoint.Application.RequestHandlers.Auth.AddKidLoginCode;
 
-public class AddKidLoginCodeHandler(IAppDbContext context, IParentContextService parentContextService, IKidLoginCodeGenerator kidLoginCodeGenerator)
+public class AddKidLoginCodeHandler(IAppDbContext context, IIdentityService identityService, IKidLoginCodeGenerator kidLoginCodeGenerator)
     : IRequestHandler<AddKidLoginCodeCommand, AddKidLoginCodeResponse>
 {
     public async Task<AddKidLoginCodeResponse> Handle(AddKidLoginCodeCommand request, CancellationToken cancellationToken)
@@ -19,7 +19,7 @@ public class AddKidLoginCodeHandler(IAppDbContext context, IParentContextService
             throw new NotFoundException($"No kid exists with ID [{request.KidId}]");
         }
 
-        var parentId = parentContextService.GetParentId();
+        var parentId = identityService.GetParentId();
         AuthorisationHelper.EnsureOwnershipOfResource(kid.ParentId, parentId);
 
         var loginCodeString = kidLoginCodeGenerator.GenerateLoginCode();

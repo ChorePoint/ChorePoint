@@ -11,12 +11,12 @@ using ChoreE = ChorePoint.Domain.Entities.Chore;
 
 namespace ChorePoint.Application.RequestHandlers.Chore.GetChoresToCompleteTodayByKid;
 
-public class GetChoresToCompleteTodayByKidHandler(IAppDbContext context, IKidContextService kidContextService)
+public class GetChoresToCompleteTodayByKidHandler(IAppDbContext context, IIdentityService identityService)
     : IRequestHandler<GetChoresToCompleteTodayByKidQuery, IReadOnlyList<GetChoresToCompleteTodayByKidResponse>>
 {
     public async Task<IReadOnlyList<GetChoresToCompleteTodayByKidResponse>> Handle(GetChoresToCompleteTodayByKidQuery request, CancellationToken cancellationToken)
     {
-        var kidId = request.KidId ?? kidContextService.GetKidId();
+        var kidId = request.KidId ?? identityService.GetKidId();
 
         var now = DateTime.UtcNow;
         var chores = await context.Chores

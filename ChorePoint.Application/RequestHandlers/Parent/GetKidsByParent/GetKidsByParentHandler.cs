@@ -9,12 +9,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ChorePoint.Application.RequestHandlers.Parent.GetKidsByParent;
 
-public class GetKidsByParentHandler(IAppDbContext context, IParentContextService parentContextService)
+public class GetKidsByParentHandler(IAppDbContext context, IIdentityService identityService)
     : IRequestHandler<GetKidsByParentQuery, IReadOnlyList<GetKidsByParentResponse>>
 {
     public async Task<IReadOnlyList<GetKidsByParentResponse>> Handle(GetKidsByParentQuery request, CancellationToken cancellationToken)
     {
-        var parentId = parentContextService.GetParentId();
+        var parentId = identityService.GetParentId();
 
         var kids = await context.Kids.Where(k => k.ParentId.Equals(parentId)).ToListAsync(cancellationToken);
 

@@ -9,12 +9,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ChorePoint.Application.RequestHandlers.Chore.GetChoresByKid;
 
-public class GetChoresByKidHandler(IAppDbContext context, IParentContextService parentContextService, IKidContextService kidContextService)
-    : IRequestHandler<GetChoresByKidQuery, IReadOnlyList<GetChoresByKidResponse>>
+public class GetChoresByKidHandler(IAppDbContext context, IIdentityService identityService) : IRequestHandler<GetChoresByKidQuery, IReadOnlyList<GetChoresByKidResponse>>
 {
     public async Task<IReadOnlyList<GetChoresByKidResponse>> Handle(GetChoresByKidQuery request, CancellationToken cancellationToken)
     {
-        var kidId = request.KidId ?? kidContextService.GetKidId();
+        var kidId = request.KidId ?? identityService.GetKidId();
 
         var chores = await context.Chores
             .Include(c => c.Category)
@@ -28,7 +27,7 @@ public class GetChoresByKidHandler(IAppDbContext context, IParentContextService 
         }
 
         var resourceParentIds = chores.Select(c => c.ParentId).ToList();
-        var parentId = parentContextService.GetParentId();
+        var parentId = identityService.GetParentId();
         AuthorisationHelper.EnsureOwnershipOfAllResources(resourceParentIds, parentId);
 
         GetChoresByKidMapper mapper = new();

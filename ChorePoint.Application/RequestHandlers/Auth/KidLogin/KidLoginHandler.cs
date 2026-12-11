@@ -38,7 +38,7 @@ public class KidLoginHandler(IAppDbContext context, IJwtTokenGenerator jwtTokenG
         context.LoginCodes.Remove(loginCode);
         await context.SaveChangesAsync(cancellationToken);
 
-        var token = jwtTokenGenerator.GenerateKidJwtToken(parent.ParentId, parent.Email);
+        var token = jwtTokenGenerator.GenerateKidJwtToken(parent.ParentId, kid.KidId, parent.Email);
         return new KidLoginResponse(token);
     }
 }

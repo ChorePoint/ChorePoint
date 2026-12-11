@@ -6,7 +6,7 @@ using MediatR;
 
 namespace ChorePoint.Application.RequestHandlers.Parent.GetKidById;
 
-public class GetKidByIdHandler(IAppDbContext context, IParentContextService parentContextService)
+public class GetKidByIdHandler(IAppDbContext context, IIdentityService identityService)
     : IRequestHandler<GetKidByIdQuery, GetKidByIdResponse>
 {
     public async Task<GetKidByIdResponse> Handle(GetKidByIdQuery request, CancellationToken cancellationToken)
@@ -18,7 +18,7 @@ public class GetKidByIdHandler(IAppDbContext context, IParentContextService pare
             throw new NotFoundException($"No kid exists with ID [{request.KidId}]");
         }
 
-        var parentId = parentContextService.GetParentId();
+        var parentId = identityService.GetParentId();
         AuthorisationHelper.EnsureOwnershipOfResource(kid.ParentId, parentId);
 
         GetKidByIdMapper mapper = new();

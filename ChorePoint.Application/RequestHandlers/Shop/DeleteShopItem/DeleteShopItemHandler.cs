@@ -6,7 +6,7 @@ using MediatR;
 
 namespace ChorePoint.Application.RequestHandlers.Shop.DeleteShopItem;
 
-public class DeleteShopItemHandler(IAppDbContext context, IParentContextService parentContextService) : IRequestHandler<DeleteShopItemCommand>
+public class DeleteShopItemHandler(IAppDbContext context, IIdentityService identityService) : IRequestHandler<DeleteShopItemCommand>
 {
     public async Task Handle(DeleteShopItemCommand request, CancellationToken cancellationToken)
     {
@@ -17,7 +17,7 @@ public class DeleteShopItemHandler(IAppDbContext context, IParentContextService 
             throw new NotFoundException($"No shop item exists with ID [{request.ShopItemId}]");
         }
 
-        var parentId = parentContextService.GetParentId();
+        var parentId = identityService.GetParentId();
         AuthorisationHelper.EnsureOwnershipOfResource(shopItem.ParentId, parentId);
 
         context.ShopItems.Remove(shopItem);

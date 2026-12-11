@@ -10,12 +10,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ChorePoint.Application.RequestHandlers.ChoreSubmission.GetSubmissionsByParent;
 
-public class GetSubmissionsByParentHandler(IAppDbContext context, IParentContextService parentContextService)
+public class GetSubmissionsByParentHandler(IAppDbContext context, IIdentityService identityService)
     : IRequestHandler<GetSubmissionsByParentQuery, IReadOnlyList<GetSubmissionsByParentResponse>>
 {
     public async Task<IReadOnlyList<GetSubmissionsByParentResponse>> Handle(GetSubmissionsByParentQuery request, CancellationToken cancellationToken)
     {
-        var parentId = parentContextService.GetParentId();
+        var parentId = identityService.GetParentId();
 
         var query = context.ChoreSubmissions
             .Include(cs => cs.Chore)

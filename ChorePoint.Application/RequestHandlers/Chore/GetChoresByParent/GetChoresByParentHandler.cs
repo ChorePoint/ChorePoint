@@ -9,12 +9,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ChorePoint.Application.RequestHandlers.Chore.GetChoresByParent;
 
-public class GetChoresByParentHandler(IAppDbContext context, IParentContextService parentContextService)
+public class GetChoresByParentHandler(IAppDbContext context, IIdentityService identityService)
     : IRequestHandler<GetChoresByParentQuery, IReadOnlyList<GetChoresByParentResponse>>
 {
     public async Task<IReadOnlyList<GetChoresByParentResponse>> Handle(GetChoresByParentQuery request, CancellationToken cancellationToken)
     {
-        var parentId = parentContextService.GetParentId();
+        var parentId = identityService.GetParentId();
 
         var chores = await context.Chores
             .Include(c => c.Category)

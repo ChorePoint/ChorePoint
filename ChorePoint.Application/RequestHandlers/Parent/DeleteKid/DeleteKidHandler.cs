@@ -6,7 +6,7 @@ using MediatR;
 
 namespace ChorePoint.Application.RequestHandlers.Parent.DeleteKid;
 
-public class DeleteKidHandler(IAppDbContext context, IParentContextService parentContextService) : IRequestHandler<DeleteKidCommand>
+public class DeleteKidHandler(IAppDbContext context, IIdentityService identityService) : IRequestHandler<DeleteKidCommand>
 {
     public async Task Handle(DeleteKidCommand request, CancellationToken cancellationToken)
     {
@@ -17,7 +17,7 @@ public class DeleteKidHandler(IAppDbContext context, IParentContextService paren
             throw new NotFoundException($"No kid exists with ID [{request.KidId}]");
         }
 
-        var parentId = parentContextService.GetParentId();
+        var parentId = identityService.GetParentId();
         AuthorisationHelper.EnsureOwnershipOfResource(kid.ParentId, parentId);
 
         context.Kids.Remove(kid);

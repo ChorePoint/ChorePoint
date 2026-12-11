@@ -15,11 +15,12 @@ public partial class JwtTokenGenerator(IOptions<AuthenticationOptions> authOptio
 {
     private readonly AuthenticationOptions _authOptions = authOptions.Value;
 
-    public string GenerateKidJwtToken(int parentId, string email)
+    public string GenerateKidJwtToken(int parentId, int kidId, string email)
     {
         var claims = new[]
         {
             new Claim(ClaimTypes.NameIdentifier, parentId.ToString()),
+            new Claim(ClaimTypes.UserData, kidId.ToString()),
             new Claim(ClaimTypes.Email, email),
             new Claim(ClaimTypes.Role, AuthenticationConstants.KidRole)
         };

@@ -6,7 +6,7 @@ using MediatR;
 
 namespace ChorePoint.Application.RequestHandlers.Shop.ReactivateShopItem;
 
-public class ReactivateShopItemHandler(IAppDbContext context, IParentContextService parentContextService) : IRequestHandler<ReactivateShopItemCommand>
+public class ReactivateShopItemHandler(IAppDbContext context, IIdentityService identityService) : IRequestHandler<ReactivateShopItemCommand>
 {
     public async Task Handle(ReactivateShopItemCommand request, CancellationToken cancellationToken)
     {
@@ -17,7 +17,7 @@ public class ReactivateShopItemHandler(IAppDbContext context, IParentContextServ
             throw new NotFoundException($"No shop item exists with ID [{request.ShopItemId}]");
         }
 
-        var parentId = parentContextService.GetParentId();
+        var parentId = identityService.GetParentId();
         AuthorisationHelper.EnsureOwnershipOfResource(shopItem.ParentId, parentId);
 
         shopItem.Restock(request.Quantity);

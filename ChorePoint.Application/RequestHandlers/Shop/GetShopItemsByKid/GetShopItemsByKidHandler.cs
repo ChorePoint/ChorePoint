@@ -11,14 +11,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ChorePoint.Application.RequestHandlers.Shop.GetShopItemsByKid;
 
-internal sealed class GetShopItemsByKidHandler(IAppDbContext context, IParentContextService parentContextService, IKidContextService kidContextService, IShopOperationPolicy shopOperationPolicy)
+internal sealed class GetShopItemsByKidHandler(IAppDbContext context, IIdentityService identityService, IShopOperationPolicy shopOperationPolicy)
     : IRequestHandler<GetShopItemsByKidQuery, IReadOnlyList<GetShopItemsByKidResponse>>
 {
     public async Task<IReadOnlyList<GetShopItemsByKidResponse>> Handle(GetShopItemsByKidQuery request, CancellationToken cancellationToken)
     {
         await shopOperationPolicy.EnsureShopOperationIsValidIfKid(ShopOperationToGate.Viewing, cancellationToken);
 
-        var kidId = request.KidId ?? kidContextService.GetKidId();
+        var kidId = request.KidId ?? identityService.GetKidId();
 
         var shopItems = await context.ShopItems
             .Include(si => si.Category)
@@ -32,7 +32,7 @@ internal sealed class GetShopItemsByKidHandler(IAppDbContext context, IParentCon
         }
 
         var resourceParentIds = shopItems.Select(si => si.ParentId).ToList();
-        var parentId = parentContextService.GetParentId();
+        var parentId = identityService.GetParentId();
         AuthorisationHelper.EnsureOwnershipOfAllResources(resourceParentIds, parentId);
 
         GetShopItemsByKidMapper mapper = new();

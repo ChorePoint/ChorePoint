@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ChorePoint.Application.RequestHandlers.ChoreSubmission.ReviewSubmission;
 
-public class ReviewSubmissionHandler(IAppDbContext context, IParentContextService parentContextService) : IRequestHandler<ReviewSubmissionCommand>
+public class ReviewSubmissionHandler(IAppDbContext context, IIdentityService identityService) : IRequestHandler<ReviewSubmissionCommand>
 {
     public async Task Handle(ReviewSubmissionCommand request, CancellationToken cancellationToken)
     {
@@ -28,7 +28,7 @@ public class ReviewSubmissionHandler(IAppDbContext context, IParentContextServic
             throw new NotFoundException($"No pending chore submission exists with ID [{request.ChoreSubmissionId}]");
         }
 
-        var parentId = parentContextService.GetParentId();
+        var parentId = identityService.GetParentId();
         AuthorisationHelper.EnsureOwnershipOfResource(choreSubmission.ParentId, parentId);
 
         var kid = choreSubmission.Kid;

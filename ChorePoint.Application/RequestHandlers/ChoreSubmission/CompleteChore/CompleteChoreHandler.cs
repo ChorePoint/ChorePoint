@@ -11,7 +11,7 @@ using ChoreSubmissionE = ChorePoint.Domain.Entities.ChoreSubmission;
 
 namespace ChorePoint.Application.RequestHandlers.ChoreSubmission.CompleteChore;
 
-public class CompleteChoreHandler(IAppDbContext context, IKidContextService kidContextService) : IRequestHandler<CompleteChoreCommand>
+public class CompleteChoreHandler(IAppDbContext context, IIdentityService identityService) : IRequestHandler<CompleteChoreCommand>
 {
     public async Task Handle(CompleteChoreCommand request, CancellationToken cancellationToken)
     {
@@ -25,7 +25,7 @@ public class CompleteChoreHandler(IAppDbContext context, IKidContextService kidC
         }
 
         var resourceKidIds = chore.KidChores.Select(kc => kc.KidId).ToList();
-        var kidId = kidContextService.GetKidId();
+        var kidId = identityService.GetKidId();
         AuthorisationHelper.EnsureOwnershipOfAllResources(resourceKidIds, kidId);
 
         var latestSubmission = await context.ChoreSubmissions

@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ChorePoint.Application.RequestHandlers.Chore.GetChoreById;
 
-public class GetChoreByIdHandler(IAppDbContext context, IParentContextService parentContextService)
+public class GetChoreByIdHandler(IAppDbContext context, IIdentityService identityService)
     : IRequestHandler<GetChoreByIdQuery, GetChoreByIdResponse>
 {
     public async Task<GetChoreByIdResponse> Handle(GetChoreByIdQuery request, CancellationToken cancellationToken)
@@ -23,7 +23,7 @@ public class GetChoreByIdHandler(IAppDbContext context, IParentContextService pa
             throw new NotFoundException($"No chore exists with ID [{request.ChoreId}]");
         }
 
-        var parentId = parentContextService.GetParentId();
+        var parentId = identityService.GetParentId();
         AuthorisationHelper.EnsureOwnershipOfResource(chore.ParentId, parentId);
 
         GetChoreByIdMapper mapper = new();

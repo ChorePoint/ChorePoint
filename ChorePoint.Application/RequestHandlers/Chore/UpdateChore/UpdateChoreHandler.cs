@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ChorePoint.Application.RequestHandlers.Chore.UpdateChore;
 
-public class UpdateChoreHandler(IAppDbContext context, IParentContextService parentContextService) : IRequestHandler<UpdateChoreCommand>
+public class UpdateChoreHandler(IAppDbContext context, IIdentityService identityService) : IRequestHandler<UpdateChoreCommand>
 {
     public async Task Handle(UpdateChoreCommand request, CancellationToken cancellationToken)
     {
@@ -22,7 +22,7 @@ public class UpdateChoreHandler(IAppDbContext context, IParentContextService par
             throw new NotFoundException($"No chore exists with ID [{request.ChoreId}]");
         }
 
-        var parentId = parentContextService.GetParentId();
+        var parentId = identityService.GetParentId();
         AuthorisationHelper.EnsureOwnershipOfResource(chore.ParentId, parentId);
 
         chore.Update(

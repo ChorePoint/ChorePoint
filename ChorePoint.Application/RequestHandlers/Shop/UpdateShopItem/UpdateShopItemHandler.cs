@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ChorePoint.Application.RequestHandlers.Shop.UpdateShopItem;
 
-public class UpdateShopItemHandler(IAppDbContext context, IParentContextService parentContextService) : IRequestHandler<UpdateShopItemCommand>
+public class UpdateShopItemHandler(IAppDbContext context, IIdentityService identityService) : IRequestHandler<UpdateShopItemCommand>
 {
     public async Task Handle(UpdateShopItemCommand request, CancellationToken cancellationToken)
     {
@@ -22,7 +22,7 @@ public class UpdateShopItemHandler(IAppDbContext context, IParentContextService 
             throw new NotFoundException($"No shop item exists with ID [{request.ShopItemId}]");
         }
 
-        var parentId = parentContextService.GetParentId();
+        var parentId = identityService.GetParentId();
         AuthorisationHelper.EnsureOwnershipOfResource(shopItem.ParentId, parentId);
 
         shopItem.Update(

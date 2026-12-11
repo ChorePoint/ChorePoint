@@ -10,7 +10,7 @@ using ChoreE = ChorePoint.Domain.Entities.Chore;
 
 namespace ChorePoint.Application.RequestHandlers.Chore.CreateChore;
 
-public class CreateChoreHandler(IAppDbContext context, IParentContextService parentContextService) : IRequestHandler<CreateChoreCommand>
+public class CreateChoreHandler(IAppDbContext context, IIdentityService identityService) : IRequestHandler<CreateChoreCommand>
 {
     public async Task Handle(CreateChoreCommand request, CancellationToken cancellationToken)
     {
@@ -22,7 +22,7 @@ public class CreateChoreHandler(IAppDbContext context, IParentContextService par
 
         AuthorisationHelper.EnsureAssignedKidIdsAreValid(resourceParentIds, assignedKidIds);
 
-        var parentId = parentContextService.GetParentId();
+        var parentId = identityService.GetParentId();
         AuthorisationHelper.EnsureOwnershipOfAllResources(resourceParentIds, parentId);
 
         var chore = ChoreE.Create(

@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ChorePoint.Application.RequestHandlers.Shop.ReviewShopItemPurchase;
 
-public class ReviewShopItemPurchaseHandler(IAppDbContext context, IParentContextService parentContextService) : IRequestHandler<ReviewShopItemPurchaseCommand>
+public class ReviewShopItemPurchaseHandler(IAppDbContext context, IIdentityService identityService) : IRequestHandler<ReviewShopItemPurchaseCommand>
 {
     public async Task Handle(ReviewShopItemPurchaseCommand request, CancellationToken cancellationToken)
     {
@@ -22,7 +22,7 @@ public class ReviewShopItemPurchaseHandler(IAppDbContext context, IParentContext
             throw new NotFoundException($"No shop item exists with ID [{request.ShopItemId}]");
         }
 
-        var parentId = parentContextService.GetParentId();
+        var parentId = identityService.GetParentId();
         AuthorisationHelper.EnsureOwnershipOfResource(shopItem.ParentId, parentId);
 
         var kidShopItem = shopItem.KidShopItems.SingleOrDefault(ksi => ksi.KidId.Equals(request.KidId));

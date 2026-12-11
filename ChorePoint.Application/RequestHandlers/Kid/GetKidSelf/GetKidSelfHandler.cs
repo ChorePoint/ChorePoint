@@ -7,11 +7,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ChorePoint.Application.RequestHandlers.Kid.GetKidSelf;
 
-public class GetKidSelfHandler(IAppDbContext context, IKidContextService kidContextService) : IRequestHandler<GetKidSelfQuery, GetKidSelfResponse>
+public class GetKidSelfHandler(IAppDbContext context, IIdentityService identityService) : IRequestHandler<GetKidSelfQuery, GetKidSelfResponse>
 {
     public async Task<GetKidSelfResponse> Handle(GetKidSelfQuery request, CancellationToken cancellationToken)
     {
-        var kidId = kidContextService.GetKidId();
+        var kidId = identityService.GetKidId();
 
         var kid = await context.Kids
             .Where(k => k.KidId.Equals(kidId))
