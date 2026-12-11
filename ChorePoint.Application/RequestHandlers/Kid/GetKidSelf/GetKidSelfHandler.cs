@@ -3,8 +3,6 @@ using ChorePoint.Domain.Exceptions;
 
 using MediatR;
 
-using Microsoft.EntityFrameworkCore;
-
 namespace ChorePoint.Application.RequestHandlers.Kid.GetKidSelf;
 
 public class GetKidSelfHandler(IAppDbContext context, IIdentityService identityService) : IRequestHandler<GetKidSelfQuery, GetKidSelfResponse>
@@ -13,13 +11,11 @@ public class GetKidSelfHandler(IAppDbContext context, IIdentityService identityS
     {
         var kidId = identityService.GetKidId();
 
-        var kid = await context.Kids
-            .Where(k => k.KidId.Equals(kidId))
-            .SingleOrDefaultAsync(cancellationToken);
+        var kid = await context.Kids.FindAsync([kidId], cancellationToken);
 
         if (kid == null)
         {
-            throw new NotFoundException($"No kid exists of ID [{kidId}]");
+            throw new NotFoundException($"No kid exists with ID [{kidId}]");
         }
 
         GetKidSelfMapper mapper = new();
