@@ -1,6 +1,6 @@
 using System.Security.Claims;
 
-using ChorePoint.Application.Interfaces;
+using ChorePoint.Contracts.Interfaces;
 
 using Microsoft.AspNetCore.Http;
 

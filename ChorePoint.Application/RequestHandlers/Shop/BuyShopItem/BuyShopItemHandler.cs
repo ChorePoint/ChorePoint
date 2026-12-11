@@ -1,6 +1,6 @@
 using ChorePoint.Application.Authorisation;
-using ChorePoint.Application.Interfaces;
 using ChorePoint.Application.Policies;
+using ChorePoint.Contracts.Interfaces;
 using ChorePoint.Domain.Enums;
 using ChorePoint.Domain.Exceptions;
 using ChorePoint.Domain.Services;

@@ -1,6 +1,6 @@
 using ChorePoint.Application;
-using ChorePoint.Application.HangfireJobs;
 using ChorePoint.CompletionStreakResetService.Consumers;
+using ChorePoint.CompletionStreakResetService.HangfireJobs;
 using ChorePoint.Infrastructure.BuilderExtensions;
 using ChorePoint.ServiceDefaults;
 

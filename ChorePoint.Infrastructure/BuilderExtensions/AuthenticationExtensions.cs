@@ -1,6 +1,6 @@
 using System.Text;
 
-using ChorePoint.Application.Interfaces;
+using ChorePoint.Contracts.Interfaces;
 using ChorePoint.Infrastructure.Authentication;
 using ChorePoint.Infrastructure.Options;
 

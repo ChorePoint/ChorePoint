@@ -1,9 +1,8 @@
-using ChorePoint.Application.Interfaces;
+using ChorePoint.Contracts.Interfaces;
 
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 
-namespace ChorePoint.Application.HangfireJobs;
+namespace ChorePoint.CompletionStreakResetService.HangfireJobs;
 
 public interface ICompletionStreakResetJob
 {

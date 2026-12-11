@@ -1,4 +1,4 @@
-using ChorePoint.Application.Interfaces;
+using ChorePoint.Contracts.Interfaces;
 
 using Microsoft.Extensions.Logging;
 

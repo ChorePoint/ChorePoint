@@ -2,7 +2,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 
-using ChorePoint.Application.Interfaces;
+using ChorePoint.Contracts.Interfaces;
 using ChorePoint.Infrastructure.Options;
 
 using Microsoft.Extensions.Logging;

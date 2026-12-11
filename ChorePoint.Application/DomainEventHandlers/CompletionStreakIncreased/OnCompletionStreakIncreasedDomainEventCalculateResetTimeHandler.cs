@@ -1,4 +1,4 @@
-using ChorePoint.Application.Interfaces;
+using ChorePoint.Contracts.Interfaces;
 using ChorePoint.Domain.DomainEventModels;
 using ChorePoint.Domain.Entities;
 using ChorePoint.Domain.Enums;

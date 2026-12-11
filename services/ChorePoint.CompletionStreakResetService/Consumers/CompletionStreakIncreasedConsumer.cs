@@ -1,6 +1,6 @@
 using ChorePoint.Application;
-using ChorePoint.Application.HangfireJobs;
-using ChorePoint.Application.Interfaces;
+using ChorePoint.CompletionStreakResetService.HangfireJobs;
+using ChorePoint.Contracts.Interfaces;
 using ChorePoint.Domain.IntegrationEventModels;
 
 using Hangfire;

@@ -1,4 +1,4 @@
-using ChorePoint.Application.Interfaces;
+using ChorePoint.Contracts.Interfaces;
 using ChorePoint.Domain.Exceptions;
 
 using MediatR;

@@ -21,6 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\ChorePoint.Contracts\ChorePoint.Contracts.csproj" />
     <ProjectReference Include="..\ChorePoint.Domain\ChorePoint.Domain.csproj"/>
   </ItemGroup>
 </Project>

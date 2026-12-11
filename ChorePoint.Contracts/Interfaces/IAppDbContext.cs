@@ -3,7 +3,7 @@ using ChorePoint.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 
-namespace ChorePoint.Application.Interfaces;
+namespace ChorePoint.Contracts.Interfaces;
 
 public interface IAppDbContext
 {

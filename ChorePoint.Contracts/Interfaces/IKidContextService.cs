@@ -1,4 +1,4 @@
-namespace ChorePoint.Application.Interfaces;
+namespace ChorePoint.Contracts.Interfaces;
 
 public interface IKidContextService
 {

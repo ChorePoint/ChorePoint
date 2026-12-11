@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="ChorePoint.API/ChorePoint.API.csproj" />
   <Project Path="ChorePoint.Application/ChorePoint.Application.csproj" />
+  <Project Path="ChorePoint.Contracts/ChorePoint.Contracts.csproj" />
   <Project Path="ChorePoint.Domain/ChorePoint.Domain.csproj" />
   <Project Path="ChorePoint.Infrastructure/ChorePoint.Infrastructure.csproj" />
   <Project Path="aspire/ChorePoint.AppHost/ChorePoint.AppHost.csproj" />

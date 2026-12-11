@@ -1,4 +1,4 @@
-using ChorePoint.Application.Interfaces;
+using ChorePoint.Contracts.Interfaces;
 using ChorePoint.Infrastructure.Options;
 
 using Microsoft.EntityFrameworkCore;

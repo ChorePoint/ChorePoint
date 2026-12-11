@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 
-using ChorePoint.Application.Interfaces;
+using ChorePoint.Contracts.Interfaces;
 using ChorePoint.Infrastructure.Options;
 
 using Microsoft.Extensions.Options;

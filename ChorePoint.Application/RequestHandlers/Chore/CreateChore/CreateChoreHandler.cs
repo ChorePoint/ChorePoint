@@ -1,5 +1,5 @@
 using ChorePoint.Application.Authorisation;
-using ChorePoint.Application.Interfaces;
+using ChorePoint.Contracts.Interfaces;
 using ChorePoint.Domain.Entities;
 
 using MediatR;

@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-using ChorePoint.Application.Interfaces;
+using ChorePoint.Contracts.Interfaces;
 using ChorePoint.Domain.Entities;
 
 using MassTransit;
