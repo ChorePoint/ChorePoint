@@ -1,5 +1,5 @@
+using ChorePoint.Contracts.IntegrationEventModels;
 using ChorePoint.Domain.DomainEventModels;
-using ChorePoint.Domain.IntegrationEventModels;
 
 using MassTransit;
 
