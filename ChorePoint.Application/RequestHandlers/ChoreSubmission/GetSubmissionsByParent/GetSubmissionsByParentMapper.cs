@@ -7,9 +7,7 @@ namespace ChorePoint.Application.RequestHandlers.ChoreSubmission.GetSubmissionsB
 [Mapper]
 public partial class GetSubmissionsByParentMapper
 {
-    public partial IReadOnlyList<GetSubmissionsByParentResponse> ChoreSubmissionsToGetSubmissionsByParentResponseList(
-        IReadOnlyList<ChoreSubmissionE> choreSubmissions
-    );
+    public partial IReadOnlyList<GetSubmissionsByParentResponse> ChoreSubmissionsToGetSubmissionsByParentResponseList(IReadOnlyList<ChoreSubmissionE> choreSubmissions);
 
     private partial GetSubmissionsByParentResponse ChoreSubmissionToGetSubmissionsByParentResponse(ChoreSubmissionE choreSubmission);
 }
