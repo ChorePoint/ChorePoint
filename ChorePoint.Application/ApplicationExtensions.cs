@@ -13,12 +13,14 @@ using ChorePoint.Application.RequestHandlers.Chore.DeleteChore;
 using ChorePoint.Application.RequestHandlers.Chore.GetChoreById;
 using ChorePoint.Application.RequestHandlers.Chore.GetChoresByKid;
 using ChorePoint.Application.RequestHandlers.Chore.GetChoresByParent;
+using ChorePoint.Application.RequestHandlers.Chore.GetChoresToCompleteTodayByKid;
 using ChorePoint.Application.RequestHandlers.Chore.UpdateChore;
 using ChorePoint.Application.RequestHandlers.ChoreSubmission.CompleteChore;
 using ChorePoint.Application.RequestHandlers.ChoreSubmission.GetStatsByKid;
 using ChorePoint.Application.RequestHandlers.ChoreSubmission.GetSubmissionsByKid;
 using ChorePoint.Application.RequestHandlers.ChoreSubmission.GetSubmissionsByParent;
 using ChorePoint.Application.RequestHandlers.ChoreSubmission.ReviewSubmission;
+using ChorePoint.Application.RequestHandlers.Kid.GetKidSelf;
 using ChorePoint.Application.RequestHandlers.Parent.CreateKid;
 using ChorePoint.Application.RequestHandlers.Parent.DeleteKid;
 using ChorePoint.Application.RequestHandlers.Parent.GetKidById;
@@ -96,6 +98,7 @@ public static class ApplicationExtensions
             services.AddTransient<IRequestHandler<GetChoreByIdQuery, GetChoreByIdResponse>, GetChoreByIdHandler>();
             services.AddTransient<IRequestHandler<GetChoresByKidQuery, IReadOnlyList<GetChoresByKidResponse>>, GetChoresByKidHandler>();
             services.AddTransient<IRequestHandler<GetChoresByParentQuery, IReadOnlyList<GetChoresByParentResponse>>, GetChoresByParentHandler>();
+            services.AddTransient<IRequestHandler<GetChoresToCompleteTodayByKidQuery, IReadOnlyList<GetChoresToCompleteTodayByKidResponse>>, GetChoresToCompleteTodayByKidHandler>();
             services.AddTransient<IRequestHandler<UpdateChoreCommand>, UpdateChoreHandler>();
 
             services.AddTransient<IRequestHandler<CompleteChoreCommand>, CompleteChoreHandler>();
@@ -103,6 +106,8 @@ public static class ApplicationExtensions
             services.AddTransient<IRequestHandler<GetSubmissionsByKidQuery, IReadOnlyList<GetSubmissionsByKidResponse>>, GetSubmissionsByKidHandler>();
             services.AddTransient<IRequestHandler<GetSubmissionsByParentQuery, IReadOnlyList<GetSubmissionsByParentResponse>>, GetSubmissionsByParentHandler>();
             services.AddTransient<IRequestHandler<ReviewSubmissionCommand>, ReviewSubmissionHandler>();
+
+            services.AddTransient<IRequestHandler<GetKidSelfQuery, GetKidSelfResponse>, GetKidSelfHandler>();
 
             services.AddTransient<IRequestHandler<CreateKidCommand>, CreateKidHandler>();
             services.AddTransient<IRequestHandler<DeleteKidCommand>, DeleteKidHandler>();
