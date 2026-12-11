@@ -24,7 +24,7 @@ public class GetChoreByIdHandler(IAppDbContext context, IParentContextService pa
         }
 
         var parentId = parentContextService.GetParentId();
-        AuthorisationHelper.EnsureParentOwnsResource(chore.ParentId, parentId);
+        AuthorisationHelper.EnsureOwnershipOfResource(chore.ParentId, parentId);
 
         GetChoreByIdMapper mapper = new();
         return mapper.ChoreToGetChoreByIdResponse(chore);

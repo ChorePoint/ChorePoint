@@ -18,7 +18,7 @@ public class DeleteChoreHandler(IAppDbContext context, IParentContextService par
         }
 
         var parentId = parentContextService.GetParentId();
-        AuthorisationHelper.EnsureParentOwnsResource(chore.ParentId, parentId);
+        AuthorisationHelper.EnsureOwnershipOfResource(chore.ParentId, parentId);
 
         context.Chores.Remove(chore);
         await context.SaveChangesAsync(cancellationToken);

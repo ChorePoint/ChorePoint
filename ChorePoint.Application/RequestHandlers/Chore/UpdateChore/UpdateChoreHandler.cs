@@ -23,7 +23,7 @@ public class UpdateChoreHandler(IAppDbContext context, IParentContextService par
         }
 
         var parentId = parentContextService.GetParentId();
-        AuthorisationHelper.EnsureParentOwnsResource(chore.ParentId, parentId);
+        AuthorisationHelper.EnsureOwnershipOfResource(chore.ParentId, parentId);
 
         chore.Update(
             request.CategoryId,

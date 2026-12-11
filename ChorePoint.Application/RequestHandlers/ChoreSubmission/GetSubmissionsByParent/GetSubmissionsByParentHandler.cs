@@ -35,7 +35,7 @@ public class GetSubmissionsByParentHandler(IAppDbContext context, IParentContext
         }
 
         var resourceParentIds = choreSubmissions.Select(cs => cs.ParentId).ToList();
-        AuthorisationHelper.EnsureParentOwnsAllResources(resourceParentIds, parentId);
+        AuthorisationHelper.EnsureOwnershipOfAllResources(resourceParentIds, parentId);
 
         GetSubmissionsByParentMapper mapper = new();
         return mapper.ChoreSubmissionsToGetSubmissionsByParentResponseList(choreSubmissions);

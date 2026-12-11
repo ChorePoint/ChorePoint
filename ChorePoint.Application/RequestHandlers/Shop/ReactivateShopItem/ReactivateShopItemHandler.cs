@@ -18,7 +18,7 @@ public class ReactivateShopItemHandler(IAppDbContext context, IParentContextServ
         }
 
         var parentId = parentContextService.GetParentId();
-        AuthorisationHelper.EnsureParentOwnsResource(shopItem.ParentId, parentId);
+        AuthorisationHelper.EnsureOwnershipOfResource(shopItem.ParentId, parentId);
 
         shopItem.Restock(request.Quantity);
 

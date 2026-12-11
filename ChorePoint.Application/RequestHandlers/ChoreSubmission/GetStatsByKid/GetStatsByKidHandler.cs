@@ -29,7 +29,7 @@ public class GetStatsByKidHandler(IAppDbContext context, IParentContextService p
 
         var resourceParentIds = choreSubmissions.Select(cs => cs.ParentId).ToList();
         var parentId = parentContextService.GetParentId();
-        AuthorisationHelper.EnsureParentOwnsAllResources(resourceParentIds, parentId);
+        AuthorisationHelper.EnsureOwnershipOfAllResources(resourceParentIds, parentId);
 
         var chores = choreSubmissions.Select(cs => cs.Chore).ToList();
         var kidChores = chores

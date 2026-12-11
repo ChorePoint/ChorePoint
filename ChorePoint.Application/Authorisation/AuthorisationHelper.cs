@@ -1,5 +1,4 @@
 using ChorePoint.Domain.Exceptions;
-using ChorePoint.Domain.Entities;
 
 namespace ChorePoint.Application.Authorisation;
 
@@ -13,27 +12,24 @@ public static class AuthorisationHelper
         }
     }
 
-    public static void EnsureParentOwnsResource(int resourceParentId, int parentIdFromContext)
+    public static void EnsureOwnershipOfResource(int resourceId, int contextId)
     {
-        if (resourceParentId != parentIdFromContext)
+        if (resourceId != contextId)
         {
-            throw new ParentNotAuthorisedException(parentIdFromContext);
+            ThrowUnauthorizedAccessException(contextId);
         }
     }
 
-    public static void EnsureParentOwnsAllResources(IReadOnlyList<int> resourceParentIds, int parentIdFromContext)
+    public static void EnsureOwnershipOfAllResources(IReadOnlyList<int> resourceIds, int contextId)
     {
-        if (resourceParentIds.Any(resourceParentId => resourceParentId != parentIdFromContext))
+        if (resourceIds.Any(resourceParentId => resourceParentId != contextId))
         {
-            throw new ParentNotAuthorisedException(parentIdFromContext);
+            ThrowUnauthorizedAccessException(contextId);
         }
     }
 
-    public static void EnsureKidOwnsChore(int kidId, Chore chore)
+    private static void ThrowUnauthorizedAccessException(int contextId)
     {
-        if (chore.KidChores.Any(kc => kc.KidId.Equals(kidId)))
-        {
-            throw new UnauthorizedAccessException($"Kid does not own chore with ID [{chore.ChoreId}]");
-        }
+        throw new UnauthorizedAccessException($"Attempted unauthorised access of resources by parent/kid with ID [{contextId}]");
     }
 }

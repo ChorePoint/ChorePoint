@@ -20,7 +20,7 @@ public class AddKidLoginCodeHandler(IAppDbContext context, IParentContextService
         }
 
         var parentId = parentContextService.GetParentId();
-        AuthorisationHelper.EnsureParentOwnsResource(kid.ParentId, parentId);
+        AuthorisationHelper.EnsureOwnershipOfResource(kid.ParentId, parentId);
 
         var loginCodeString = kidLoginCodeGenerator.GenerateLoginCode();
         var loginCode = LoginCode.Create(kid.KidId, loginCodeString);

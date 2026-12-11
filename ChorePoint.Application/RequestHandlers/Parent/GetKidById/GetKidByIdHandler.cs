@@ -19,7 +19,7 @@ public class GetKidByIdHandler(IAppDbContext context, IParentContextService pare
         }
 
         var parentId = parentContextService.GetParentId();
-        AuthorisationHelper.EnsureParentOwnsResource(kid.ParentId, parentId);
+        AuthorisationHelper.EnsureOwnershipOfResource(kid.ParentId, parentId);
 
         GetKidByIdMapper mapper = new();
         return mapper.KidToGetKidByIdResponse(kid);

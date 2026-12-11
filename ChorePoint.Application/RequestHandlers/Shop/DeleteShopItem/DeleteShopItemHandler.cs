@@ -18,7 +18,7 @@ public class DeleteShopItemHandler(IAppDbContext context, IParentContextService 
         }
 
         var parentId = parentContextService.GetParentId();
-        AuthorisationHelper.EnsureParentOwnsResource(shopItem.ParentId, parentId);
+        AuthorisationHelper.EnsureOwnershipOfResource(shopItem.ParentId, parentId);
 
         context.ShopItems.Remove(shopItem);
         await context.SaveChangesAsync(cancellationToken);

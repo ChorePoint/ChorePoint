@@ -31,7 +31,7 @@ internal sealed class BuyShopItemHandler(IAppDbContext context, IParentContextSe
         }
 
         var parentId = parentContextService.GetParentId();
-        AuthorisationHelper.EnsureParentOwnsResource(shopItem.ParentId, parentId);
+        AuthorisationHelper.EnsureOwnershipOfResource(shopItem.ParentId, parentId);
 
         var kidShopItem = shopItem.KidShopItems.Single(ksi => ksi.KidId.Equals(kidId));
         var kid = await context.Kids.FindAsync([kidShopItem.KidId], cancellationToken);

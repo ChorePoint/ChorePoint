@@ -18,7 +18,7 @@ public class DeleteKidHandler(IAppDbContext context, IParentContextService paren
         }
 
         var parentId = parentContextService.GetParentId();
-        AuthorisationHelper.EnsureParentOwnsResource(kid.ParentId, parentId);
+        AuthorisationHelper.EnsureOwnershipOfResource(kid.ParentId, parentId);
 
         context.Kids.Remove(kid);
         await context.SaveChangesAsync(cancellationToken);

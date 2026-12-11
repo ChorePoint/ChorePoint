@@ -29,7 +29,7 @@ public class GetChoresByParentHandler(IAppDbContext context, IParentContextServi
         }
 
         var resourceParentIds = chores.Select(c => c.ParentId).ToList();
-        AuthorisationHelper.EnsureParentOwnsAllResources(resourceParentIds, parentId);
+        AuthorisationHelper.EnsureOwnershipOfAllResources(resourceParentIds, parentId);
 
         GetChoresByParentMapper mapper = new();
         return mapper.ChoresToGetChoresByParentResponseList(chores);

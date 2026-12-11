@@ -29,7 +29,7 @@ public class ReviewSubmissionHandler(IAppDbContext context, IParentContextServic
         }
 
         var parentId = parentContextService.GetParentId();
-        AuthorisationHelper.EnsureParentOwnsResource(choreSubmission.ParentId, parentId);
+        AuthorisationHelper.EnsureOwnershipOfResource(choreSubmission.ParentId, parentId);
 
         var kid = choreSubmission.Kid;
         var chore = choreSubmission.Chore;

@@ -24,7 +24,7 @@ public class GetKidsByParentHandler(IAppDbContext context, IParentContextService
         }
 
         var resourceParentIds = kids.Select(k => k.ParentId).ToList();
-        AuthorisationHelper.EnsureParentOwnsAllResources(resourceParentIds, parentId);
+        AuthorisationHelper.EnsureOwnershipOfAllResources(resourceParentIds, parentId);
 
         GetKidsByParentMapper mapper = new();
         return mapper.KidsToGetKidsByParentResponseList(kids);

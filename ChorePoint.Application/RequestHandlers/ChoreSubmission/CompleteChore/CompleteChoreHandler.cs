@@ -15,15 +15,18 @@ public class CompleteChoreHandler(IAppDbContext context, IKidContextService kidC
 {
     public async Task Handle(CompleteChoreCommand request, CancellationToken cancellationToken)
     {
-        var chore = await context.Chores.FindAsync([request.ChoreId], cancellationToken);
+        var chore = await context.Chores
+            .Include(c => c.KidChores)
+            .SingleOrDefaultAsync(c => c.ChoreId.Equals(request.ChoreId), cancellationToken);
 
         if (chore is null)
         {
             throw new NotFoundException($"No chore exists with ID [{request.ChoreId}]");
         }
 
+        var resourceKidIds = chore.KidChores.Select(kc => kc.KidId).ToList();
         var kidId = kidContextService.GetKidId();
-        AuthorisationHelper.EnsureKidOwnsChore(kidId, chore);
+        AuthorisationHelper.EnsureOwnershipOfAllResources(resourceKidIds, kidId);
 
         var latestSubmission = await context.ChoreSubmissions
             .Where(cs => cs.ChoreId.Equals(request.ChoreId))

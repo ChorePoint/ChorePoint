@@ -23,7 +23,7 @@ public class CreateChoreHandler(IAppDbContext context, IParentContextService par
         AuthorisationHelper.EnsureAssignedKidIdsAreValid(resourceParentIds, assignedKidIds);
 
         var parentId = parentContextService.GetParentId();
-        AuthorisationHelper.EnsureParentOwnsAllResources(resourceParentIds, parentId);
+        AuthorisationHelper.EnsureOwnershipOfAllResources(resourceParentIds, parentId);
 
         var chore = ChoreE.Create(
             parentId,

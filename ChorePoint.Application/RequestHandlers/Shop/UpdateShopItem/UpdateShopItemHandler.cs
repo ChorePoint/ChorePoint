@@ -23,7 +23,7 @@ public class UpdateShopItemHandler(IAppDbContext context, IParentContextService 
         }
 
         var parentId = parentContextService.GetParentId();
-        AuthorisationHelper.EnsureParentOwnsResource(shopItem.ParentId, parentId);
+        AuthorisationHelper.EnsureOwnershipOfResource(shopItem.ParentId, parentId);
 
         shopItem.Update(
             request.CategoryId,

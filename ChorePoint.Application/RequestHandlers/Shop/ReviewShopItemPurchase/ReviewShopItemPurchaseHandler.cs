@@ -23,7 +23,7 @@ public class ReviewShopItemPurchaseHandler(IAppDbContext context, IParentContext
         }
 
         var parentId = parentContextService.GetParentId();
-        AuthorisationHelper.EnsureParentOwnsResource(shopItem.ParentId, parentId);
+        AuthorisationHelper.EnsureOwnershipOfResource(shopItem.ParentId, parentId);
 
         var kidShopItem = shopItem.KidShopItems.SingleOrDefault(ksi => ksi.KidId.Equals(request.KidId));
 

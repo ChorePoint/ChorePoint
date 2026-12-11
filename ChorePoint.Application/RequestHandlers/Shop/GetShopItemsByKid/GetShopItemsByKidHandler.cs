@@ -33,7 +33,7 @@ internal sealed class GetShopItemsByKidHandler(IAppDbContext context, IParentCon
 
         var resourceParentIds = shopItems.Select(si => si.ParentId).ToList();
         var parentId = parentContextService.GetParentId();
-        AuthorisationHelper.EnsureParentOwnsAllResources(resourceParentIds, parentId);
+        AuthorisationHelper.EnsureOwnershipOfAllResources(resourceParentIds, parentId);
 
         GetShopItemsByKidMapper mapper = new();
         return mapper.ShopItemsToGetShopItemsByKidResponseList(shopItems);

@@ -18,7 +18,7 @@ public class UpdateKidHandler(IAppDbContext context, IParentContextService paren
         }
 
         var parentId = parentContextService.GetParentId();
-        AuthorisationHelper.EnsureParentOwnsResource(kid.ParentId, parentId);
+        AuthorisationHelper.EnsureOwnershipOfResource(kid.ParentId, parentId);
 
         kid.Update(
             request.Name,
