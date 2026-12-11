@@ -8,9 +8,11 @@
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <UserSecretsId>cba9889c-cfdb-4d87-922a-075b5663ac29</UserSecretsId>
   </PropertyGroup>
+  
   <ItemGroup>
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.0" />
   </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\ChorePoint.Domain\ChorePoint.Domain.csproj" />
   </ItemGroup>
