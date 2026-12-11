@@ -35,9 +35,9 @@ public class CompleteChoreHandler(IAppDbContext context, IIdentityService identi
             .FirstOrDefaultAsync(cancellationToken);
 
         var now = DateTime.UtcNow;
-        if (latestSubmission is not null)
+        if (latestSubmission is not null && !chore.CanBeCompleted(latestSubmission, now))
         {
-            chore.CanBeCompleted(latestSubmission, now);
+            throw new ChoreAlreadyCompletedException($"Chore has already been completed within the frequency of [{chore.Frequency}]");
         }
 
         var newSubmission = chore.CreateSubmission(kidId, now);

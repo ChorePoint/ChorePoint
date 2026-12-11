@@ -6,10 +6,10 @@ using Microsoft.AspNetCore.Http;
 
 namespace ChorePoint.Infrastructure.Authentication;
 
-public class IdentityService(IHttpContextAccessor accessor) : IIdentityService
+public class IdentityService(IHttpContextAccessor contextAccessor) : IIdentityService
 {
     private const string ParentUnauthorisedMessage = "Current user is not authorised";
-    private const string KidUnauthorisedMessage = "Current user is not authorised as a Kid";
+    private const string KidUnauthorisedMessage = "Current user is not authorised as a kid";
 
     public bool IsParent()
     {
@@ -52,6 +52,6 @@ public class IdentityService(IHttpContextAccessor accessor) : IIdentityService
 
     private ClaimsPrincipal? GetUser()
     {
-        return accessor.HttpContext?.User;
+        return contextAccessor.HttpContext?.User;
     }
 }

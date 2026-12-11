@@ -18,6 +18,7 @@ namespace ChorePoint.API.Controllers;
 public class ChoreSubmissionController(IMediator mediator) : ControllerBase
 {
     [HttpPost("complete/{choreId:int}")]
+    [Authorize(Roles = AuthenticationConstants.KidRole)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
