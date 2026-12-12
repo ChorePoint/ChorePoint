@@ -1,5 +1,4 @@
 using ChorePoint.Domain.Enums;
-using ChorePoint.Domain.Exceptions;
 
 namespace ChorePoint.Domain.Entities;
 

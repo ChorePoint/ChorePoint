@@ -1,6 +1,5 @@
 using ChorePoint.Domain.DomainEventModels;
 using ChorePoint.Domain.Enums;
-using ChorePoint.Domain.Exceptions;
 
 namespace ChorePoint.Domain.Entities;
 
