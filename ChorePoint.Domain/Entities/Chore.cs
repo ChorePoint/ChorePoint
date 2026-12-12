@@ -80,7 +80,7 @@ public class Chore : EntityBase
 
     public bool CanBeCompleted(ChoreSubmission latestSubmission, DateTime now)
     {
-        return Frequency switch
+        return latestSubmission.ApprovalStatus is ChoreApprovalStatus.Rejected || Frequency switch
         {
             ChoreFrequency.Daily => latestSubmission.CompletedAt.Date != now.Date,
             ChoreFrequency.Weekly => latestSubmission.CompletedAt.AddDays(7) <= now,
