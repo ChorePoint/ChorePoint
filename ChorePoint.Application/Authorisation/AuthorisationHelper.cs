@@ -22,7 +22,15 @@ public static class AuthorisationHelper
 
     public static void EnsureOwnershipOfAllResources(IReadOnlyList<int> resourceIds, int contextId)
     {
-        if (resourceIds.Any(resourceParentId => resourceParentId != contextId))
+        if (resourceIds.Any(resourceId => resourceId != contextId))
+        {
+            ThrowUnauthorizedAccessException(contextId);
+        }
+    }
+
+    public static void EnsureOwnershipOfResourceUsingJunctionEntities(IReadOnlyList<int> resourceIds, int contextId)
+    {
+        if (resourceIds.All(resourceId => resourceId != contextId))
         {
             ThrowUnauthorizedAccessException(contextId);
         }
