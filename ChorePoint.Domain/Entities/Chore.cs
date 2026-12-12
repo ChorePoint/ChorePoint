@@ -86,7 +86,7 @@ public class Chore : EntityBase
             ChoreFrequency.Daily => latestSubmission.CompletedAt.Date != now.Date,
             ChoreFrequency.Weekly => latestSubmission.CompletedAt.AddDays(7) <= now,
             ChoreFrequency.Bonus => true,
-            _ => throw new DomainException($"Unexpected chore frequency [{Frequency}] used to calculate if chore can be completed"),
+            _ => throw new ArgumentOutOfRangeException(Frequency.ToString()),
         };
     }
 }
