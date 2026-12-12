@@ -26,7 +26,7 @@ public class CompleteChoreHandler(IAppDbContext context, IIdentityService identi
 
         var resourceKidIds = chore.KidChores.Select(kc => kc.KidId).ToList();
         var kidId = identityService.GetKidId();
-        AuthorisationHelper.EnsureOwnershipOfAllResources(resourceKidIds, kidId);
+        AuthorisationHelper.EnsureOwnershipOfResourceUsingJunctionEntities(resourceKidIds, kidId);
 
         var latestSubmission = await context.ChoreSubmissions
             .Where(cs => cs.ChoreId.Equals(request.ChoreId))

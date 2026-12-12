@@ -57,9 +57,6 @@ public class KidChore : EntityBase
             _ => throw new ArgumentOutOfRangeException(frequency.ToString()),
         };
 
-        var midnightResetTimeInTimeZone = new DateTimeOffset(frequencyOffsetTimeInTimeZone.Year, frequencyOffsetTimeInTimeZone.Month,
-            frequencyOffsetTimeInTimeZone.Day, 0, 0, 0, 0, frequencyOffsetTimeInTimeZone.Offset);
-
-        CompletionStreakResetsAt = midnightResetTimeInTimeZone.UtcDateTime;
+        CompletionStreakResetsAt = frequencyOffsetTimeInTimeZone.UtcDateTime.Date;
     }
 }
