@@ -15,9 +15,13 @@ public static class ChoreSubmissionReviewService
         }
 
         kid.AddPoints(chore.Points);
-        if (chore.Frequency is not ChoreFrequency.Bonus)
+
+        if (chore.Frequency is ChoreFrequency.Bonus)
         {
-            kidChore.IncreaseCompletionStreak();
+            kidChore.MakeInvisible();
+            return;
         }
+
+        kidChore.IncreaseCompletionStreak();
     }
 }

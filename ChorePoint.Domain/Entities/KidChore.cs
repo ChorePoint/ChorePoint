@@ -25,6 +25,11 @@ public class KidChore : EntityBase
         };
     }
 
+    public void MakeInvisible()
+    {
+        IsVisible = false;
+    }
+
     public void IncreaseCompletionStreak()
     {
         CompletionStreak++;
@@ -50,7 +55,7 @@ public class KidChore : EntityBase
         {
             ChoreFrequency.Daily => currentTimeInTimeZone.AddDays(2),
             ChoreFrequency.Weekly => currentTimeInTimeZone.AddDays(8),
-            _ => throw new DomainException("Updating CompletionStreakResetsAt can only be done with a ChoreFrequency of Daily or Weekly"),
+            _ => throw new ArgumentOutOfRangeException(frequency.ToString()),
         };
 
         var midnightResetTimeInTimeZone = new DateTimeOffset(frequencyOffsetTimeInTimeZone.Year, frequencyOffsetTimeInTimeZone.Month,
