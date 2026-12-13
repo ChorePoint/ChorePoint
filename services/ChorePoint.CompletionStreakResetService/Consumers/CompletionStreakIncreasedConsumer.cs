@@ -1,5 +1,5 @@
-using ChorePoint.Application;
 using ChorePoint.CompletionStreakResetService.HangfireJobs;
+using ChorePoint.Contracts.Constants;
 using ChorePoint.Contracts.IntegrationEventModels;
 using ChorePoint.Contracts.Interfaces;
 
@@ -36,7 +36,7 @@ public class CompletionStreakIncreasedConsumer(IAppDbContext context, IBackgroun
         if (kidChore.ResetJobId is null)
         {
             kidChore.ResetJobId = backgroundJobClient.Schedule<ICompletionStreakResetJob>(
-                ApplicationExtensions.CompletionStreakResetServiceHangfireQueueName,
+                HangfireConstants.CompletionStreakResetServiceHangfireQueueName,
                 j => j.StartCompletionStreakResetJob(kidChore.KidId, kidChore.ChoreId, integrationEventContext.CancellationToken),
                 resetOffsetTime
             );

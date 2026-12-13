@@ -1,4 +1,5 @@
 using ChorePoint.Application.HangfireJobs;
+using ChorePoint.Contracts.Constants;
 using ChorePoint.Domain.DomainEventModels;
 
 using Hangfire;
@@ -18,7 +19,7 @@ public class OnLoginCodeCreatedDomainEventScheduleDeletionJobHandler(IBackground
     {
         var loginCode = domainEvent.LoginCode;
         backgroundJobClient.Schedule<ILoginCodeDeletionJob>(
-            ApplicationExtensions.ApiHangfireQueueName,
+            HangfireConstants.ApiHangfireQueueName,
             j => j.StartLoginCodeDeletionJob(loginCode.KidId, cancellationToken),
             TimeSpan.FromMinutes(_apiOptions.KidLoginCodeTimeout)
         );

@@ -1,4 +1,5 @@
 using ChorePoint.Application;
+using ChorePoint.Contracts.Constants;
 using ChorePoint.Infrastructure.BuilderExtensions;
 using ChorePoint.Infrastructure.Middleware;
 using ChorePoint.Infrastructure.Middleware.ExceptionHandling;
@@ -24,7 +25,7 @@ try
     builder.AddDatabase();
     builder.AddEventBusPublishing();
     builder.AddCaching();
-    builder.AddHangfire(ApplicationExtensions.ApiHangfireQueueName);
+    builder.AddHangfire(HangfireConstants.ApiHangfireQueueName);
     builder.AddApplication();
 
     var services = builder.Services;
