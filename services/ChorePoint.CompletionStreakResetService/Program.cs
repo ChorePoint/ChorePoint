@@ -1,6 +1,7 @@
 using ChorePoint.Application;
 using ChorePoint.CompletionStreakResetService.Consumers;
 using ChorePoint.CompletionStreakResetService.HangfireJobs;
+using ChorePoint.Contracts.Constants;
 using ChorePoint.Infrastructure.BuilderExtensions;
 using ChorePoint.ServiceDefaults;
 
@@ -20,7 +21,7 @@ try
     builder.AddServiceDefaults();
 
     builder.AddDatabase();
-    builder.AddHangfire(ApplicationExtensions.CompletionStreakResetServiceHangfireQueueName);
+    builder.AddHangfire(HangfireConstants.CompletionStreakResetServiceHangfireQueueName);
 
     static void GetConsumers(IBusRegistrationConfigurator c) => c.AddConsumer<CompletionStreakIncreasedConsumer>();
     builder.AddEventBusConsumption(GetConsumers);
