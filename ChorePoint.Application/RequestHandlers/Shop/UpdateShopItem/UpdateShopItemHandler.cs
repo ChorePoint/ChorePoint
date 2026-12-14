@@ -37,7 +37,7 @@ public class UpdateShopItemHandler(IAppDbContext context, IIdentityService ident
         shopItem.KidShopItems.Clear();
         foreach (var assignedKid in request.AssignedKids)
         {
-            var kidShopItem = KidShopItem.Create(assignedKid.KidId, assignedKid.IsVisible);
+            var kidShopItem = KidShopItem.Create(assignedKid.KidId, assignedKid.IsActive);
             shopItem.KidShopItems.Add(kidShopItem);
         }
 

@@ -25,7 +25,7 @@ export function createDefaultShopItemForm(): FormGroup<ShopFormGroup> {
       nonNullable: true,
     }),
     quantity: new FormControl(null as number | null),
-    isVisible: new FormControl(true, {
+    isActive: new FormControl(true, {
       validators: [Validators.required],
       nonNullable: true,
     }),

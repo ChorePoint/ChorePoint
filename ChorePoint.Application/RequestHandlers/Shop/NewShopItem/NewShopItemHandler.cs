@@ -35,7 +35,7 @@ public class NewShopItemHandler(IAppDbContext context, IIdentityService identity
 
         foreach (var assignedKid in request.AssignedKids)
         {
-            var kidShopItem = KidShopItem.Create(assignedKid.KidId, assignedKid.IsVisible);
+            var kidShopItem = KidShopItem.Create(assignedKid.KidId, assignedKid.IsActive);
             shopItem.KidShopItems.Add(kidShopItem);
         }
 

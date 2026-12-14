@@ -105,19 +105,19 @@ public class Worker(IServiceProvider serviceProvider, IOptions<DatabaseOptions> 
         {
             KidId = 1,
             ChoreId = 1,
-            IsVisible = true
+            IsActive = true
         };
         KidChore kidChoreTwo = new()
         {
             KidId = 2,
             ChoreId = 1,
-            IsVisible = true
+            IsActive = true
         };
         KidChore kidChoreThree = new()
         {
             KidId = 3,
             ChoreId = 1,
-            IsVisible = false
+            IsActive = false
         };
         choreOne.KidChores.Add(kidChoreOne);
         choreOne.KidChores.Add(kidChoreTwo);
@@ -139,7 +139,7 @@ public class Worker(IServiceProvider serviceProvider, IOptions<DatabaseOptions> 
             KidId = 3,
             ChoreId = 2,
             DueDay = DayOfWeek.Saturday,
-            IsVisible = true
+            IsActive = true
         };
         choreTwo.KidChores.Add(kidChoreFour);
 
@@ -157,21 +157,21 @@ public class Worker(IServiceProvider serviceProvider, IOptions<DatabaseOptions> 
             KidId = 1,
             ShopItemId = 1,
             PendingApproval = false,
-            IsVisible = true
+            IsActive = true
         };
         KidShopItem kidShopItemTwo = new()
         {
             KidId = 2,
             ShopItemId = 1,
             PendingApproval = false,
-            IsVisible = true
+            IsActive = true
         };
         KidShopItem kidShopItemThree = new()
         {
             KidId = 3,
             ShopItemId = 1,
             PendingApproval = false,
-            IsVisible = false
+            IsActive = false
         };
         shopItemOne.KidShopItems.Add(kidShopItemOne);
         shopItemOne.KidShopItems.Add(kidShopItemTwo);
@@ -191,7 +191,7 @@ public class Worker(IServiceProvider serviceProvider, IOptions<DatabaseOptions> 
             KidId = 3,
             ShopItemId = 2,
             PendingApproval = false,
-            IsVisible = true
+            IsActive = true
         };
         shopItemTwo.KidShopItems.Add(kidShopItemFour);
 

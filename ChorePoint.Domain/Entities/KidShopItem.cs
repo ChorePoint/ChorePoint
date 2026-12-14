@@ -8,15 +8,15 @@ public class KidShopItem : EntityBase
     public int ShopItemId { get; set; }
 
     public bool PendingApproval { get; set; }
-    public bool IsVisible { get; set; }
+    public bool IsActive { get; set; }
 
-    public static KidShopItem Create(int kidId, bool isVisible, bool pendingApproval = false)
+    public static KidShopItem Create(int kidId, bool isActive, bool pendingApproval = false)
     {
         return new KidShopItem
         {
             KidId = kidId,
             PendingApproval = pendingApproval,
-            IsVisible = isVisible
+            IsActive = isActive
         };
     }
 

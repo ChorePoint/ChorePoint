@@ -37,10 +37,10 @@
       <div class="meta-value">
         <span
           class="status-badge"
-          [class.hidden]="!shopItem.assignedKids[0].isVisible"
-          [class.available]="shopItem.assignedKids[0].isVisible"
-          >{{ shopItem.assignedKids[0].isVisible ? '✅' : '🙈' }}
-          {{ shopItem.assignedKids[0].isVisible ? 'Available' : 'Hidden' }}</span
+          [class.hidden]="!shopItem.assignedKids[0].isActive"
+          [class.available]="shopItem.assignedKids[0].isActive"
+          >{{ shopItem.assignedKids[0].isActive ? '✅' : '🙈' }}
+          {{ shopItem.assignedKids[0].isActive ? 'Available' : 'Hidden' }}</span
         >
       </div>
     </div>

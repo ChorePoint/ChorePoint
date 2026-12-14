@@ -2,4 +2,4 @@ using MediatR;
 
 namespace ChorePoint.Application.RequestHandlers.Shop.GetShopItemsByParent;
 
-public record GetShopItemsByParentQuery(bool? IsVisible) : IRequest<IReadOnlyList<GetShopItemsByParentResponse>>;
+public record GetShopItemsByParentQuery(bool? IsActive) : IRequest<IReadOnlyList<GetShopItemsByParentResponse>>;

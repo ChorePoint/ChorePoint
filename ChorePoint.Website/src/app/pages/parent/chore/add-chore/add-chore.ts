@@ -69,7 +69,7 @@ export class AddChore implements OnInit {
           {
             kidId: this.kids()[0].kidId,
             dayOfWeek: null,
-            isVisible: true,
+            isActive: true,
           },
         ],
       });

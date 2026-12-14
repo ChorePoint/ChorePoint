@@ -94,9 +94,9 @@ public class ChoreController(IMediator mediator) : ControllerBase
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> GetChoresByParent([FromQuery] bool? isVisible)
+    public async Task<IActionResult> GetChoresByParent([FromQuery] bool? isActive)
     {
-        var result = await mediator.Send(new GetChoresByParentQuery(isVisible));
+        var result = await mediator.Send(new GetChoresByParentQuery(isActive));
         return Ok(
             new
             {

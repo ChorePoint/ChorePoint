@@ -27,7 +27,7 @@ public class UpdateChoreValidator : AbstractValidator<UpdateChoreCommand>
             {
                 assignedKid.RuleFor(x => x.KidId).NotEmpty().WithMessage("KidId is required in AssignedKids");
 
-                assignedKid.RuleFor(x => x.IsVisible).NotEmpty().WithMessage("IsVisible is required in AssignedKids");
+                assignedKid.RuleFor(x => x.IsActive).NotEmpty().WithMessage("IsActive is required in AssignedKids");
             });
     }
 }

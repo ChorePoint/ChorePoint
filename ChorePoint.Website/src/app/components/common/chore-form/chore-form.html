@@ -67,13 +67,13 @@
             <div
               class="toggle"
               (click)="
-                setKidSetting(kid.kidId, 'isVisible', !getKidSetting(kid.kidId, 'isVisible'))
+                setKidSetting(kid.kidId, 'isActive', !getKidSetting(kid.kidId, 'isActive'))
               "
-              [style.background]="getKidSetting(kid.kidId, 'isVisible') ? '#27ae60' : '#e0e0e0'"
+              [style.background]="getKidSetting(kid.kidId, 'isActive') ? '#27ae60' : '#e0e0e0'"
             >
               <div
                 class="toggle-knob"
-                [style.left]="getKidSetting(kid.kidId, 'isVisible') ? '23px' : '3px'"
+                [style.left]="getKidSetting(kid.kidId, 'isActive') ? '23px' : '3px'"
                 style="transition: left 0.2s"
               ></div>
             </div>

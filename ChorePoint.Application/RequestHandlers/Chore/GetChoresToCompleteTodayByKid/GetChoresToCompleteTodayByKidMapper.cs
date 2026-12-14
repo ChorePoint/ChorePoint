@@ -12,7 +12,7 @@ public partial class GetChoresToCompleteTodayByKidMapper
     public partial IReadOnlyList<GetChoresToCompleteTodayByKidResponse> ChoresToGetChoresByKidResponseList(IReadOnlyList<ChoreE> chores);
 
     [MapProperty(nameof(ChoreE.KidChores), nameof(GetChoresToCompleteTodayByKidResponse.DueDay))]
-    [MapProperty(nameof(ChoreE.KidChores), nameof(GetChoresToCompleteTodayByKidResponse.IsVisible))]
+    [MapProperty(nameof(ChoreE.KidChores), nameof(GetChoresToCompleteTodayByKidResponse.IsActive))]
     private partial GetChoresToCompleteTodayByKidResponse ChoreToGetChoresToCompleteTodayByKidResponse(ChoreE chore);
 
     [UserMapping]
@@ -23,9 +23,9 @@ public partial class GetChoresToCompleteTodayByKidMapper
     }
 
     [UserMapping]
-    private static bool KidChoresToIsVisible(ICollection<KidChore> kidChores)
+    private static bool KidChoresToIsActive(ICollection<KidChore> kidChores)
     {
         var kidChore = kidChores.Single();
-        return kidChore.IsVisible;
+        return kidChore.IsActive;
     }
 }

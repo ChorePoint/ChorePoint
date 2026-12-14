@@ -60,7 +60,7 @@ export class ChoreCard {
   }
 
   getIsActive() {
-    return this.chore.assignedKids.every((ak) => ak.isVisible);
+    return this.chore.assignedKids.every((ak) => ak.isActive);
   }
 
   delete() {

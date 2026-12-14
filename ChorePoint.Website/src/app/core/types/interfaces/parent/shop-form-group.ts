@@ -9,5 +9,5 @@ export interface ShopFormGroup {
   category: FormControl<string>;
   cost: FormControl<number>;
   quantity: FormControl<number | null>;
-  isVisible: FormControl<boolean>;
+  isActive: FormControl<boolean>;
 }
