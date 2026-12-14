@@ -29,7 +29,7 @@ export class AddShopItem implements OnInit {
         assignedKids: [
           {
             kidId: this.kidsSignal()[0].kidId,
-            isVisible: true,
+            isActive: true,
             pendingApproval: false,
           },
         ],

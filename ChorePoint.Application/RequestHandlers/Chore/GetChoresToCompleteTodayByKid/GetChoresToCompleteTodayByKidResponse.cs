@@ -15,5 +15,5 @@ public record GetChoresToCompleteTodayByKidResponse(
     int CompletionCount,
     Category? Category,
     DayOfWeek? DueDay,
-    bool IsVisible
+    bool IsActive
 );

@@ -38,7 +38,7 @@ public class UpdateChoreHandler(IAppDbContext context, IIdentityService identity
         chore.KidChores.Clear();
         foreach (var assignedKid in request.AssignedKids)
         {
-            var kidChore = KidChore.Create(assignedKid.KidId, assignedKid.DueDay, assignedKid.IsVisible);
+            var kidChore = KidChore.Create(assignedKid.KidId, assignedKid.DueDay, assignedKid.IsActive);
             chore.KidChores.Add(kidChore);
         }
 

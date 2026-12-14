@@ -9,24 +9,24 @@ public class KidChore : EntityBase
     public int ChoreId { get; set; }
 
     public DayOfWeek? DueDay { get; set; }
-    public bool IsVisible { get; set; }
+    public bool IsActive { get; set; }
     public int CompletionStreak { get; set; }
     public DateTime? CompletionStreakResetsAt { get; set; }
     public string? ResetJobId { get; set; }
 
-    public static KidChore Create(int kidId, DayOfWeek? dueDay, bool isVisible)
+    public static KidChore Create(int kidId, DayOfWeek? dueDay, bool isActive)
     {
         return new KidChore
         {
             KidId = kidId,
             DueDay = dueDay,
-            IsVisible = isVisible
+            IsActive = isActive
         };
     }
 
-    public void MakeInvisible()
+    public void MakeInactive()
     {
-        IsVisible = false;
+        IsActive = false;
     }
 
     public void IncreaseCompletionStreak()

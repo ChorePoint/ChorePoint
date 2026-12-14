@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261204215024_AddKidChoreAndKidShopItemAsDbSets";
+    public override string LastMigrationId => "20261214224822_ReplaceIsVisibleWithIsActive";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -240,7 +240,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<int?>("DueDay")
                     .HasColumnType("integer");
 
-                b.Property<bool>("IsVisible")
+                b.Property<bool>("IsActive")
                     .HasColumnType("boolean");
 
                 b.Property<string>("ResetJobId")
@@ -268,7 +268,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("timestamp with time zone");
 
-                b.Property<bool>("IsVisible")
+                b.Property<bool>("IsActive")
                     .HasColumnType("boolean");
 
                 b.Property<bool>("PendingApproval")

@@ -12,5 +12,5 @@ public record GetShopItemsByKidResponse(
     int? Quantity,
     Category? Category,
     bool PendingApproval,
-    bool IsVisible
+    bool IsActive
 );

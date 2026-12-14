@@ -20,7 +20,7 @@ public class GetChoresByParentHandler(IAppDbContext context, IIdentityService id
             .Include(c => c.Category)
             .Include(c => c.KidChores)
             .Where(c => c.ParentId.Equals(parentId))
-            .Where(c => request.IsVisible == null || c.KidChores.Any(kc => kc.IsVisible.Equals(request.IsVisible)))
+            .Where(c => request.IsActive == null || c.KidChores.Any(kc => kc.IsActive.Equals(request.IsActive)))
             .ToListAsync(cancellationToken);
 
         if (chores.Empty())

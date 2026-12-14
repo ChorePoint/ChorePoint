@@ -24,7 +24,7 @@ internal sealed class GetShopItemsByParentHandler(IAppDbContext context, IIdenti
             .Include(si => si.Category)
             .Include(si => si.KidShopItems)
             .Where(si => si.ParentId.Equals(parentId))
-            .Where(si => request.IsVisible == null || si.KidShopItems.Any(ksi => ksi.IsVisible.Equals(request.IsVisible)))
+            .Where(si => request.IsActive == null || si.KidShopItems.Any(ksi => ksi.IsActive.Equals(request.IsActive)))
             .ToListAsync(cancellationToken);
 
         if (shopItems.Empty())

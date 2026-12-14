@@ -56,7 +56,7 @@ export class ChoreForm {
     this.form.patchValue({
       assignedKids: this.selectedKids.map((selectedKid) => ({
         kidId: selectedKid.kidId,
-        isVisible: true,
+        isActive: true,
         dayOfWeek: 0,
       })),
     });

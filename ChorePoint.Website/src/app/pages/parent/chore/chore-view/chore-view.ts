@@ -106,7 +106,7 @@ export class ChoreView {
     const assignedKids = activeArgs.chore.assignedKids.map((ak) => {
       return {
         ...ak,
-        isVisible: !activeArgs.active,
+        isActive: !activeArgs.active,
       };
     });
 

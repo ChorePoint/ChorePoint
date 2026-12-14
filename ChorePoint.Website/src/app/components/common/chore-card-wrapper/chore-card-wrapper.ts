@@ -30,6 +30,6 @@ export class ChoreCardWrapper {
   }
 
   getActive() {
-    return this.chores.filter((chore) => chore.assignedKids.some((ak) => ak.isVisible)).length;
+    return this.chores.filter((chore) => chore.assignedKids.some((ak) => ak.isActive)).length;
   }
 }

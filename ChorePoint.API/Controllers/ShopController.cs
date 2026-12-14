@@ -86,9 +86,9 @@ public class ShopController(IMediator mediator) : ControllerBase
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> GetShopItemsByParent([FromQuery] bool? isVisible)
+    public async Task<IActionResult> GetShopItemsByParent([FromQuery] bool? isActive)
     {
-        var result = await mediator.Send(new GetShopItemsByParentQuery(isVisible));
+        var result = await mediator.Send(new GetShopItemsByParentQuery(isActive));
         return Ok(
             new
             {

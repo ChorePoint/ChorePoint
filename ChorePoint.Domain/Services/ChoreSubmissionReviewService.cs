@@ -18,7 +18,7 @@ public static class ChoreSubmissionReviewService
 
         if (chore.Frequency is ChoreFrequency.Bonus)
         {
-            kidChore.MakeInvisible();
+            kidChore.MakeInactive();
             return;
         }
 

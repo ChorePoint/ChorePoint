@@ -10,7 +10,7 @@ public partial class GetShopItemsByKidMapper
     public partial IReadOnlyList<GetShopItemsByKidResponse> ShopItemsToGetShopItemsByKidResponseList(IReadOnlyList<ShopItem> shopItems);
 
     [MapProperty(nameof(ShopItem.KidShopItems), nameof(GetShopItemsByKidResponse.PendingApproval), Use = nameof(KidShopItemsToPendingApproval))]
-    [MapProperty(nameof(ShopItem.KidShopItems), nameof(GetShopItemsByKidResponse.IsVisible), Use = nameof(KidShopItemsToIsVisible))]
+    [MapProperty(nameof(ShopItem.KidShopItems), nameof(GetShopItemsByKidResponse.IsActive), Use = nameof(KidShopItemsToIsActive))]
     private partial GetShopItemsByKidResponse ShopItemToGetShopItemsByKidResponse(ShopItem shopItem);
 
     [UserMapping]
@@ -21,9 +21,9 @@ public partial class GetShopItemsByKidMapper
     }
 
     [UserMapping]
-    private static bool KidShopItemsToIsVisible(ICollection<KidShopItem> kidShopItems)
+    private static bool KidShopItemsToIsActive(ICollection<KidShopItem> kidShopItems)
     {
         var kidShopItem = kidShopItems.Single();
-        return kidShopItem.IsVisible;
+        return kidShopItem.IsActive;
     }
 }
