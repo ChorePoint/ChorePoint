@@ -138,6 +138,8 @@ try
         .WaitFor(redis)
         .WaitFor(rabbitMq);
 
+    completionStreakBreakerService.WithUrl("/hangfire", "Hangfire");
+
     if (enableMigrationServiceValue)
     {
         var migrationService = builder

@@ -27,7 +27,10 @@ public static class RedisExtensions
 
             var services = builder.Services;
 
-            services.AddHangfire(configuration => configuration.UseRedisStorage(s_redisConnection));
+            services.AddHangfire(configuration => configuration.UseRedisStorage(s_redisConnection, new RedisStorageOptions
+            {
+                Prefix = $"{{hangfire_{queueName}}}:"
+            }));
             services.AddHangfireServer(options => options.Queues = [queueName]);
 
             return builder;

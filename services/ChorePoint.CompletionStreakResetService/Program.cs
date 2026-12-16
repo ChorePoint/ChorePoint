@@ -5,6 +5,8 @@ using ChorePoint.Contracts.Constants;
 using ChorePoint.Infrastructure.BuilderExtensions;
 using ChorePoint.ServiceDefaults;
 
+using Hangfire;
+
 using MassTransit;
 
 using Serilog;
@@ -36,6 +38,8 @@ try
     var app = builder.Build();
 
     app.UseWebApplicationDefaults();
+
+    app.UseHangfireDashboard();
 
     await app.RunAsync();
 }
