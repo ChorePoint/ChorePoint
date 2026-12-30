@@ -1,0 +1,17 @@
+<div class="chore-card {{ timeframe }}">
+    <div class="chore-emoji-wrap bg-purple">{{ chore.icon }}</div>
+    <div class="chore-info">
+        <div class="chore-name">{{ chore.name }}</div>
+        <div class="chore-meta">
+            <span class="meta-tag tag-{{ timeframe }}">{{ timeframe | titlecase }}</span>
+            <span class="chore-assignee"></span>
+        </div>
+    </div>
+    <div class="chore-right">
+        <div class="chore-pts">+{{ chore.points }} ⭐</div>
+
+    </div>
+    <div class="chore-menu-wrap">
+        <div class="chore-menu" [routerLink]="['details', chore.choreId]">➡️</div>
+    </div>
+</div>

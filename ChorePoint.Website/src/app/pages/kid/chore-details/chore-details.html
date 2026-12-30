@@ -1,15 +1,15 @@
-@if (vm$ | async; as vm) {
+@if (vm.chore()) {
   <div class="header">
     <div class="back-button" (click)="backToDashboard()">
       <fa-icon [icon]="backArrow"></fa-icon>
     </div>
-    <div class="chore-icon-large">{{ vm.chore?.icon }}</div>
-    <div class="chore-title">{{ vm.chore?.name }}</div>
+    <div class="chore-icon-large">{{ vm.chore()?.icon }}</div>
+    <div class="chore-title">{{ vm.chore()?.name }}</div>
   </div>
 
   <div class="points-banner">
     <div class="points-label">You'll Earn</div>
-    <div class="points-value">+{{ vm.chore?.points }} Points</div>
+    <div class="points-value">+{{ vm.chore()?.points }} Points</div>
   </div>
 
   <div class="content">
@@ -21,53 +21,50 @@
       </div>
       <div class="info-card">
         <div class="info-icon">🎯</div>
-        <div class="info-value">{{ Difficulty[vm.chore!.difficulty] }}</div>
+        <div class="info-value">{{ Difficulty[vm.chore()!.difficulty] }}</div>
         <div class="info-label">Difficulty</div>
       </div>
       <div class="info-card">
         <div class="info-icon">📅</div>
-        <div class="info-value">{{ Frequency[vm.chore!.frequency] }}</div>
+        <div class="info-value">{{ Frequency[vm.chore()!.frequency] }}</div>
         <div class="info-label">Frequency</div>
       </div>
       <div class="info-card">
         <div class="info-icon">✅</div>
-        <div class="info-value">{{ vm.chore!.completionCount }}</div>
+        <div class="info-value">{{ vm.chore()!.completionCount }}</div>
         <div class="info-label">Times Done</div>
       </div>
     </div>
-    @if (vm.chore?.description) {
+    @if (vm.chore()?.description) {
       <div class="section">
         <div class="section-title">What to Do</div>
-        <div class="description-box">{{ vm.chore!.description }}</div>
+        <div class="description-box">{{ vm.chore()!.description }}</div>
       </div>
     }
 
-    <!-- <div class="section">
+    <div class="section">
       <div class="section-title">Proof of Completion (Optional)</div>
       <div class="photo-upload">
         <div class="upload-icon">📸</div>
         <div class="upload-text">Take a photo of your completed chore</div>
       </div>
-    </div> -->
+    </div>
+
+      @if (!vm.canBeCompleted()) {
+          <div class="notice-box">ℹ️ This chore is pending approval</div>
+      }
 
     <div class="action-buttons">
       <button class="btn btn-secondary" (click)="backToDashboard()">Save for Later</button>
-      <button [class]="vm.actionButton.class" class="btn" (click)="markComplete()">
-        {{ vm.actionButton.text }}
+      <button [disabled]="!vm.canBeCompleted()" class="btn" [class.btn-success]="vm.canBeCompleted()" [class.btn-disabled]="!vm.canBeCompleted()" (click)="markComplete()">
+          @if (vm.loading()) {
+              <app-loading-emoji />
+          } @else if (!vm.submitted()) {
+            Submit
+          } @else {
+            Pending ⏳
+          }
       </button>
-    </div>
-  </div>
-} @else if (this.error) {
-  <div class="error-container">
-    <div class="error-header">
-      <button class="back-button" (click)="backToDashboard()">
-        <fa-icon [icon]="backArrow"></fa-icon>
-        Back
-      </button>
-    </div>
-    <div class="error-message">
-      <div class="error-icon">⚠️</div>
-      <div class="error-text">{{ this.error }}</div>
     </div>
   </div>
 } @else {

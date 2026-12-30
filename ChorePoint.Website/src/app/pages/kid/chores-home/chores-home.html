@@ -1,0 +1,56 @@
+<app-header
+    [config]="{
+      pageTitle: 'Chores',
+    }"
+></app-header>
+<div class="filter-row">
+    <div
+        (click)="filterByFrequency(null)"
+        [class.active]="selectedFrequency === null"
+        class="filter-pill"
+    >
+        All
+    </div>
+    <div
+        (click)="filterByFrequency(ChoreFrequency.Daily)"
+        [class.active]="selectedFrequency === ChoreFrequency.Daily"
+        class="filter-pill"
+    >
+        Daily
+    </div>
+    <div
+        (click)="filterByFrequency(ChoreFrequency.Weekly)"
+        [class.active]="selectedFrequency === ChoreFrequency.Weekly"
+        class="filter-pill"
+    >
+        Weekly
+    </div>
+    <div
+        (click)="filterByFrequency(ChoreFrequency.Bonus)"
+        [class.active]="selectedFrequency === ChoreFrequency.Bonus"
+        class="filter-pill"
+    >
+        Bonus
+    </div>
+</div>
+
+<div class="content">
+    @if (isSelectedFrequency(ChoreFrequency.Daily)) {
+        <app-chore-card-wrapper
+            [chores]="vm.dailyChores()"
+            [timeframe]="TimeFrame.Daily"
+        />
+    }
+    @if (isSelectedFrequency(ChoreFrequency.Weekly)) {
+        <app-chore-card-wrapper
+            [chores]="vm.weeklyChores()"
+            [timeframe]="TimeFrame.Weekly"
+        />
+    }
+    @if (isSelectedFrequency(ChoreFrequency.Bonus)) {
+        <app-chore-card-wrapper
+            [chores]="vm.bonusChores()"
+            [timeframe]="TimeFrame.Bonus"
+        />
+    }
+</div>

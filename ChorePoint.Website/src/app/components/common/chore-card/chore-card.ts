@@ -30,7 +30,7 @@ export class ChoreCard {
   @ViewChild('toggle') toggle!: ElementRef;
 
   @Input() chore!: Chore;
-  @Input() kidsDictionary!: Record<number, Kid>;
+  @Input() kidsDictionary: Record<number, Kid> | null = null;
   @Input() timeframe!: TimeFrame;
   @Input() loadingAction: LoadingAction | null = null;
 
@@ -81,6 +81,6 @@ export class ChoreCard {
   getAssignedKids() {
     return this.chore.assignedKids.length === 0
       ? 'No kids assigned'
-      : this.chore.assignedKids.map((ak) => this.kidsDictionary[ak.kidId].name).join(', ');
+      : this.chore.assignedKids.map((ak) => this.kidsDictionary![ak.kidId].name).join(', ');
   }
 }

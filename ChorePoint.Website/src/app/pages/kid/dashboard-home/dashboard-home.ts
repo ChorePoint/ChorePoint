@@ -4,7 +4,6 @@ import { LoadingScreen } from '../../common/loading-screen/loading-screen';
 import { Header } from '../../../components/common/header/header';
 import { KidIdentityService } from '../../../core/services/kid/identity/kid-identity.service';
 import { CommonChoreService } from '../../../core/services/common/chore/chore.service';
-import { ChoreFrequency } from '../../../core/types/enums/parent/chore-frequency';
 import { CommonChoreSubmissionService } from '../../../core/services/common/chore-submission/chore-submission.service';
 import { Chore } from '../../../core/types/dtos/parent/chore';
 
@@ -32,14 +31,6 @@ export class KidDashboardHome implements OnInit {
       next: (chores) => this.vm.chores.set(chores),
     });
   }
-
-  // getChoresToCompleteToday() {
-  //   const today = new Date().getDay();
-  //
-  //   return this.vm
-  //     .chores()
-  //     ?.filter((chore) => chore.frequency == ChoreFrequency.Daily || chore.dueDay == today);
-  // }
 
   submitChore(choreId: number) {
     this.loading.set(true);

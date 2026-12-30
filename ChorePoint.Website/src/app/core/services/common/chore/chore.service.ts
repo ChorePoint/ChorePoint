@@ -39,4 +39,18 @@ export class CommonChoreService {
       .get<ApiGetResponse<Chore[]>>(`${this.baseUrl}/kid/today`)
       .pipe(map((res) => res.data));
   }
+
+  getById$(id: number) {
+    return this.http.get<ApiGetResponse<Chore>>(`${this.baseUrl}/${id}`).pipe(
+      map((res) => res.data),
+      catchError((err) => (err.status === 404 ? of(null) : throwError(() => err))),
+    );
+  }
+
+  getCanBeCompletedById(id: number) {
+    return this.http.get<ApiGetResponse<any>>(`${this.baseUrl}/completion-eligibility/${id}`).pipe(
+      map((res) => res.data.canBeCompleted),
+      catchError((err) => (err.status === 404 ? of(false) : throwError(() => err))),
+    );
+  }
 }

@@ -144,6 +144,4 @@ export class ChoreView {
       this.toastState.visible = false;
     }, 2000);
   }
-
-  protected readonly Set = Set;
 }

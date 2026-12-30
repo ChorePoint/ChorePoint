@@ -42,7 +42,7 @@
         <div class="section">
             <div class="section-title">Today's Chores</div>
             <div class="chore-list">
-                @for (chore of vm.chores(); track chore.choreId) {
+                @for (chore of vm.chores(); track vm.chores) {
                     <div class="chore-item">
                         <div class="chore-icon">{{ chore.icon }}</div>
                         <div class="chore-info">
@@ -51,16 +51,12 @@
                         </div>
                         <div class="chore-action">
                             <div class="chore-points">+{{ chore.points }}</div>
-                            @switch ('todo') {
-                                @case ('todo') {
-                                    <button class="chore-button" (click)="submitChore(chore.choreId)" >
-                                        @if(loading()) {
-                                            Submitting 🚀
-                                        } @else {
-                                            Submit
-                                        }</button>
-                                }
-                            }
+                            <button class="chore-button" (click)="submitChore(chore.choreId)" >
+                                @if(loading()) {
+                                    Submitting 🚀
+                                } @else {
+                                    Submit
+                                }</button>
                         </div>
                     </div>
                 } @empty {

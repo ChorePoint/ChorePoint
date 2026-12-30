@@ -4,49 +4,49 @@
     <div class="chore-name">{{ chore.name }}</div>
     <div class="chore-meta">
       <span class="meta-tag tag-{{ timeframe }}">{{ timeframe | titlecase }}</span>
-      <span class="chore-assignee">{{ getAssignedKids() }}</span>
+        <span class="chore-assignee">{{ getAssignedKids() }}</span>
     </div>
   </div>
-  <div class="chore-right">
-    <div class="chore-pts">+{{ chore.points }} ⭐</div>
-    <div
-      class="chore-status"
-      [class.status-active]="getIsActive()"
-      [class.status-inactive]="!getIsActive()"
-    >
-      {{ getIsActive() ? 'Active' : 'Inactive' }}
-    </div>
-  </div>
-  <div class="chore-menu-wrap">
-    <div class="chore-menu" [class.open]="menuOpen" (click)="toggleMenu()" #toggle>⋮</div>
-    <div class="context-menu" [class.show]="menuOpen" #menu>
-      <div class="menu-item mi-resume" (click)="toggleActive()">
-        <div class="mi-icon">
-          @if ((loadingAction?.type === LoadingType.Activate || loadingAction?.type === LoadingType.Deactivate) && loadingAction?.choreId === chore.choreId) {
-            <app-loading-emoji />
-          } @else {
-            ▶️
-          }
+    <div class="chore-right">
+        <div class="chore-pts">+{{ chore.points }} ⭐</div>
+        <div
+                class="chore-status"
+                [class.status-active]="getIsActive()"
+                [class.status-inactive]="!getIsActive()"
+        >
+            {{ getIsActive() ? 'Active' : 'Inactive' }}
         </div>
-        {{ getIsActive() ? 'Deactivate' : 'Activate' }} chore
-      </div>
-      <div class="menu-item mi-edit" [routerLink]="['edit', chore.choreId]">
-        <div class="mi-icon">✏️</div>
-        Edit chore
-      </div>
-      <div class="menu-divider"></div>
-      <div class="menu-item mi-delete" (click)="delete()">
-        <div class="mi-icon">
-          @if (
-            loadingAction?.type === LoadingType.Delete && loadingAction?.choreId === chore.choreId
-          ) {
-            <app-loading-emoji />
-          } @else {
-            🗑️
-          }
-        </div>
-        {{ deleteState.text }}
-      </div>
     </div>
-  </div>
+    <div class="chore-menu-wrap">
+        <div class="chore-menu" [class.open]="menuOpen" (click)="toggleMenu()" #toggle>⋮</div>
+        <div class="context-menu" [class.show]="menuOpen" #menu>
+            <div class="menu-item mi-resume" (click)="toggleActive()">
+                <div class="mi-icon">
+                    @if ((loadingAction?.type === LoadingType.Activate || loadingAction?.type === LoadingType.Deactivate) && loadingAction?.choreId === chore.choreId) {
+                        <app-loading-emoji />
+                    } @else {
+                        ▶️
+                    }
+                </div>
+                {{ getIsActive() ? 'Deactivate' : 'Activate' }} chore
+            </div>
+            <div class="menu-item mi-edit" [routerLink]="['edit', chore.choreId]">
+                <div class="mi-icon">✏️</div>
+                Edit chore
+            </div>
+            <div class="menu-divider"></div>
+            <div class="menu-item mi-delete" (click)="delete()">
+                <div class="mi-icon">
+                    @if (
+                        loadingAction?.type === LoadingType.Delete && loadingAction?.choreId === chore.choreId
+                            ) {
+                        <app-loading-emoji />
+                    } @else {
+                        🗑️
+                    }
+                </div>
+                {{ deleteState.text }}
+            </div>
+        </div>
+    </div>
 </div>
