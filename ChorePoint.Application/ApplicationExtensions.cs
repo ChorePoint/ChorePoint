@@ -11,6 +11,7 @@ using ChorePoint.Application.RequestHandlers.Auth.Register;
 using ChorePoint.Application.RequestHandlers.Chore.CreateChore;
 using ChorePoint.Application.RequestHandlers.Chore.DeleteChore;
 using ChorePoint.Application.RequestHandlers.Chore.GetChoreById;
+using ChorePoint.Application.RequestHandlers.Chore.GetChoreCompletionEligibilityById;
 using ChorePoint.Application.RequestHandlers.Chore.GetChoresByKid;
 using ChorePoint.Application.RequestHandlers.Chore.GetChoresByParent;
 using ChorePoint.Application.RequestHandlers.Chore.GetChoresToCompleteTodayByKid;
@@ -93,6 +94,7 @@ public static class ApplicationExtensions
             services.AddTransient<IRequestHandler<CreateChoreCommand>, CreateChoreHandler>();
             services.AddTransient<IRequestHandler<DeleteChoreCommand>, DeleteChoreHandler>();
             services.AddTransient<IRequestHandler<GetChoreByIdQuery, GetChoreByIdResponse>, GetChoreByIdHandler>();
+            services.AddTransient<IRequestHandler<GetChoreCompletionEligibilityByIdQuery, GetChoreCompletionEligibilityByIdResponse>, GetChoreCompletionEligibilityByIdHandler>();
             services.AddTransient<IRequestHandler<GetChoresByKidQuery, IReadOnlyList<GetChoresByKidResponse>>, GetChoresByKidHandler>();
             services.AddTransient<IRequestHandler<GetChoresByParentQuery, IReadOnlyList<GetChoresByParentResponse>>, GetChoresByParentHandler>();
             services.AddTransient<IRequestHandler<GetChoresToCompleteTodayByKidQuery, IReadOnlyList<GetChoresToCompleteTodayByKidResponse>>, GetChoresToCompleteTodayByKidHandler>();

@@ -22,3 +22,9 @@
     color: white;
     box-shadow: 0 4px 12px rgb(39 174 96 / 30%);
 }
+
+@mixin btn-disabled {
+  background: linear-gradient(135deg, lightgrey 0%, lightgrey 100%);
+  color: white;
+  cursor: not-allowed;
+}

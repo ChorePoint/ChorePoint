@@ -28,13 +28,6 @@ export class ChoreService {
     });
   }
 
-  getById$(id: number) {
-    return this.http.get<ApiGetResponse<Chore>>(`${this.baseUrl}/${id}`).pipe(
-      map((res) => res.data),
-      catchError((err) => (err.status === 404 ? of(null) : throwError(() => err))),
-    );
-  }
-
   getChores(visible?: boolean) {
     let url = `${this.baseUrl}/parent`;
     if (visible !== undefined) {

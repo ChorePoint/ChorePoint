@@ -1,5 +1,5 @@
-import { ApprovalStatus } from '../../../../core/types/enums/parent/approval-status';
-import { ActionButton } from '../../../../core/types/interfaces/parent/action-button';
+import { ApprovalStatus } from '../../../core/types/enums/parent/approval-status';
+import { ActionButton } from '../../../core/types/interfaces/parent/action-button';
 
 export const APPROVAL_STATUS_CONFIG: Record<ApprovalStatus, ActionButton> = {
   [ApprovalStatus.Approved]: {

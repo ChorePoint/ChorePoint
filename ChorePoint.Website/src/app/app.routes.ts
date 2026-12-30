@@ -2,7 +2,8 @@ import { Routes } from '@angular/router';
 import { Start } from './pages/common/start/start/start';
 import { authGuard } from './core/guards/common/auth-guard';
 import { Welcome } from './pages/parent/welcome/welcome';
-import { DashboardLayout } from './layout/parent/dashboard-layout/dashboard-layout';
+import { DashboardLayout as ParentDashboardLayout } from './layout/parent/dashboard-layout/dashboard-layout';
+import { DashboardLayout as KidDashboardLayout } from './layout/kid/dashboard-layout/dashboard-layout';
 import { HasKidsGuard } from './core/guards/parent/has-kids-guard';
 import { DashboardHome } from './pages/parent/dashboard-home/dashboard-home';
 import { ChoreView } from './pages/parent/chore/chore-view/chore-view';
@@ -15,10 +16,12 @@ import { ParentSettings } from './pages/parent/parent-settings/parent-settings';
 import { KidsSettings } from './pages/parent/kids-settings/kids-settings';
 import { EditKidForm } from './pages/parent/edit-kid-form/edit-kid-form';
 import { KidLogin } from './pages/kid/login/kid-login';
-import { KidDashboardHome } from './pages/kid/dashboard-home/dashboard-home';
 import { CreateProfile } from './pages/common/start/create-profile/create-profile';
 import { ParentLogin } from './pages/parent/login/parent-login.component';
 import { CreateAccount } from './pages/parent/create-account/create-account';
+import { KidDashboardHome } from './pages/kid/dashboard-home/dashboard-home';
+import { KidChoresHome } from './pages/kid/chores-home/chores-home';
+import { ChoreDetails } from './pages/kid/chore-details/chore-details';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'parent/home', pathMatch: 'full' },
@@ -33,7 +36,7 @@ export const routes: Routes = [
   // Parent
   {
     path: 'parent',
-    component: DashboardLayout,
+    component: ParentDashboardLayout,
     canActivate: [authGuard, HasKidsGuard],
     children: [
       { path: 'home', component: DashboardHome, pathMatch: 'full' },
@@ -57,6 +60,12 @@ export const routes: Routes = [
   // Kid
   {
     path: 'kid',
-    component: KidDashboardHome,
+    component: KidDashboardLayout,
+    children: [
+      { path: 'home', component: KidDashboardHome },
+      { path: 'chores', component: KidChoresHome },
+      { path: 'chores/details/:id', component: ChoreDetails },
+      { path: '', redirectTo: 'kid/home', pathMatch: 'full' },
+    ],
   },
 ];

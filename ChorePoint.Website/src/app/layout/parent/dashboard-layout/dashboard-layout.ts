@@ -2,6 +2,7 @@ import { Component, ElementRef, inject } from '@angular/core';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { filter } from 'rxjs';
 import { DashboardFooterMenu } from '../../../components/common/dashboard-footer-menu/dashboard-footer-menu';
+import { DEFAULT_FOOTER_OPTIONS } from '../../../core/consts/parent/default-footer-options';
 
 @Component({
   selector: 'app-parent-dashboard',
@@ -26,4 +27,6 @@ export class DashboardLayout {
       });
     });
   }
+
+  protected readonly DEFAULT_FOOTER_OPTIONS = DEFAULT_FOOTER_OPTIONS;
 }

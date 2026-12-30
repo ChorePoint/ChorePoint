@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { KidsLayout } from './kids-layout';
+import { ChoreCard } from './chore-card';
 
-describe('KidsLayout', () => {
-  let component: KidsLayout;
-  let fixture: ComponentFixture<KidsLayout>;
+describe('ChoreCard', () => {
+  let component: ChoreCard;
+  let fixture: ComponentFixture<ChoreCard>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [KidsLayout]
+      imports: [ChoreCard]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(KidsLayout);
+    fixture = TestBed.createComponent(ChoreCard);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
