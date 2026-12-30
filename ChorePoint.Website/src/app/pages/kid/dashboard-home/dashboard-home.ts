@@ -37,7 +37,7 @@ export class KidDashboardHome implements OnInit {
 
     this.choreSubmissionService.completeChore(choreId).subscribe({
       next: () => {
-        this.vm.chores.set(this.vm.chores().filter((chore) => chore.choreId === choreId));
+        this.vm.chores.set(this.vm.chores().filter((chore) => chore.choreId !== choreId));
         this.loading.set(false);
       },
       error: () => {
