@@ -1,7 +1,7 @@
 using ChorePoint.Application.RequestHandlers.Chore.CreateChore;
 using ChorePoint.Application.RequestHandlers.Chore.DeleteChore;
 using ChorePoint.Application.RequestHandlers.Chore.GetChoreById;
-using ChorePoint.Application.RequestHandlers.Chore.GetChoreCanBeCompletedById;
+using ChorePoint.Application.RequestHandlers.Chore.GetChoreCompletionEligibilityById;
 using ChorePoint.Application.RequestHandlers.Chore.GetChoresByKid;
 using ChorePoint.Application.RequestHandlers.Chore.GetChoresByParent;
 using ChorePoint.Application.RequestHandlers.Chore.GetChoresToCompleteTodayByKid;
@@ -66,19 +66,20 @@ public class ChoreController(IMediator mediator) : ControllerBase
     }
 
     [HttpGet("completion-eligibility/{choreId:int}")]
+    [Authorize(Roles = AuthenticationConstants.KidRole)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> GetChoreCanBeCompletedById(int choreId)
+    public async Task<IActionResult> GetChoreCompletionEligibilityById(int choreId)
     {
-        var result = await mediator.Send(new GetChoreCanBeCompletedByIdQuery(choreId));
+        var result = await mediator.Send(new GetChoreCompletionEligibilityByIdQuery(choreId));
         return Ok(
             new
             {
                 success = true,
-                message = $"Chore completion status with ID [{choreId}] successfully retrieved",
+                message = $"Chore completion eligibility with ID [{choreId}] successfully retrieved",
                 data = result
             }
         );
