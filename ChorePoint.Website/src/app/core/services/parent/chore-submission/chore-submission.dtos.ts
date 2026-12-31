@@ -11,3 +11,9 @@ export interface KidStats {
   dueThisWeek: number;
   weeklyCompletionPercentage: number;
 }
+
+export interface Review {
+  choreSubmissionId: number;
+  reviewNotes: string;
+  approve: boolean;
+}
