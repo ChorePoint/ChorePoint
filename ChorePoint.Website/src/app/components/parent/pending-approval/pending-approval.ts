@@ -3,6 +3,7 @@ import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { ButtonType, IPendingApproval } from './types';
 import { LoadingEmoji } from '../../common/loading-emoji/loading-emoji';
 import { ChoreSubmissionService } from '../../../core/services/parent/chore-submission/chore-submission.service';
+import { Review } from '../../../core/services/parent/chore-submission/chore-submission.dtos';
 
 @Component({
   selector: 'app-pending-approval',
@@ -26,7 +27,13 @@ export class PendingApproval {
     this.loading = true;
     this.loadingButton = approve ? ButtonType.Approve : ButtonType.Reject;
 
-    this.choreSubmissionService.reviewChore$(this.pendingApproval.id, approve).subscribe({
+    const review: Review = {
+      choreSubmissionId: this.pendingApproval.id,
+      reviewNotes: 'Chore reviewed',
+      approve: approve,
+    };
+
+    this.choreSubmissionService.reviewChore$(review).subscribe({
       next: () => {
         this.refresh.emit();
       },

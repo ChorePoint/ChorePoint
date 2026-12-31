@@ -3,7 +3,6 @@ import { ApprovalStatus } from '../../enums/parent/approval-status';
 
 export interface ChoreSubmission {
   choreSubmissionId: number;
-  choreId: number;
   userId: number;
   completedAt: Date;
   approvalStatus: ApprovalStatus;

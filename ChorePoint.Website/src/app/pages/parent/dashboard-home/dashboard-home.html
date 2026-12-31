@@ -27,10 +27,10 @@
     </div>
 
     <div class="pending-list">
-      @for (approval of vm.pendingApprovals(); track approval.choreId) {
+      @for (approval of vm.pendingApprovals(); track approval.choreSubmissionId) {
         <app-pending-approval
           [pendingApproval]="{
-            id: approval.choreId,
+            id: approval.choreSubmissionId,
             choreName: approval.chore.name,
             completedAt: approval.completedAt,
             points: approval.chore.points,
