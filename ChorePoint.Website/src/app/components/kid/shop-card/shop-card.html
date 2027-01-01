@@ -1,0 +1,27 @@
+<div class="shop-item-card">
+    <div class="item-top">
+        <div class="item-emoji-wrap" style="background: #fff8e1">{{ shopItem.icon }}</div>
+        <div class="item-name-block">
+            <div class="item-name">{{ shopItem.name }}</div>
+        </div>
+            <div class="chore-menu" [routerLink]="['details', shopItem.shopItemId]">➡️</div>
+    </div>
+    <div class="item-meta">
+        <div class="meta-cell">
+            <div class="meta-label">Cost</div>
+            <div class="meta-value cost-value">⭐ {{ shopItem.cost }}</div>
+        </div>
+        <div class="meta-cell">
+            <div class="meta-label">Qty</div>
+            <div class="meta-value qty-value">📦 {{ shopItem.quantity }}</div>
+        </div>
+        <div class="meta-cell">
+            <div class="meta-label">Status</div>
+            <div class="meta-value">
+                    <span class="status-badge">
+                {{ shopItem.isActive ? '✅ Available' : 'Hidden' }}
+            </span>
+            </div>
+        </div>
+    </div>
+</div>
