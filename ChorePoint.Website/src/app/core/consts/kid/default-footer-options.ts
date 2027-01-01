@@ -12,9 +12,9 @@ export const DEFAULT_FOOTER_OPTIONS: FooterOption[] = [
     label: 'Chores',
   },
   {
-    routerLink: '/kid/profile',
-    icon: '✏️',
-    label: 'Profile',
+    routerLink: '/kid/shop',
+    icon: '🛒',
+    label: 'Shop',
   },
   {
     routerLink: '/kid/settings',

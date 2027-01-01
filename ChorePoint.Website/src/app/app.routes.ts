@@ -22,6 +22,7 @@ import { CreateAccount } from './pages/parent/create-account/create-account';
 import { KidDashboardHome } from './pages/kid/dashboard-home/dashboard-home';
 import { KidChoresHome } from './pages/kid/chores-home/chores-home';
 import { ChoreDetails } from './pages/kid/chore-details/chore-details';
+import { KidShop } from './pages/kid/shop/kid-shop';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'parent/home', pathMatch: 'full' },
@@ -63,8 +64,12 @@ export const routes: Routes = [
     component: KidDashboardLayout,
     children: [
       { path: 'home', component: KidDashboardHome },
+      // Chores
       { path: 'chores', component: KidChoresHome },
       { path: 'chores/details/:id', component: ChoreDetails },
+      // Shop
+      { path: 'shop', component: KidShop },
+      // Other
       { path: '', redirectTo: 'kid/home', pathMatch: 'full' },
     ],
   },

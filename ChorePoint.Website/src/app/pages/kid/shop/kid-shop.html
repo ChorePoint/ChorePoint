@@ -1,0 +1,31 @@
+<div id="overlay"></div>
+@if (vm.shopItems() !== null) {
+    <app-header
+            [config]="{
+      pageTitle: '🛍️ Shop',
+    }"
+    >
+    </app-header>
+
+    <!-- CONTENT -->
+    <div class="content">
+        <!-- ITEMS LIST -->
+        <div>
+            <div class="section-header">
+                <div class="form-section-label">Shop Items</div>
+                <div class="item-count">
+                    {{ `${vm.shopItems().length} ${vm.shopItems().length > 1 ? 'items' : 'item'}` }}
+                </div>
+            </div>
+            <div class="items-list">
+                @for (shopItem of vm.shopItems(); track shopItem.shopItemId) {
+                    <app-kid-shop-card
+                            [shopItem]="shopItem"
+                    />
+                }
+            </div>
+        </div>
+    </div>
+} @else {
+    <app-loading-screen />
+}
