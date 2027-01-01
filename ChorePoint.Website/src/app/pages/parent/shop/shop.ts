@@ -8,7 +8,8 @@ import { ShopCard } from '../../../components/common/shop-card/shop-card';
 import { KidsService } from '../../../core/services/parent/kids/kids.service';
 import { ShopService } from '../../../core/services/parent/shop/shop.service';
 import { Kid } from '../../../core/types/dtos/parent/kid';
-import { ShopItem, ShopItemCard } from '../../../core/types/dtos/parent/shop-item';
+import { ShopItem } from '../../../core/types/dtos/parent/shop-item';
+import { ShopItemCard } from '../../../core/types/dtos/common/shop-item';
 
 @Component({
   selector: 'app-shop',

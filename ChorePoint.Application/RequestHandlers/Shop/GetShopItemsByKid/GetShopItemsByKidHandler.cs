@@ -22,7 +22,7 @@ internal sealed class GetShopItemsByKidHandler(IAppDbContext context, IIdentityS
 
         var shopItems = await context.ShopItems
             .Include(si => si.Category)
-            .Include(si => si.KidShopItems.Where(ksi => ksi.KidId.Equals(request.KidId)))
+            .Include(si => si.KidShopItems.Where(ksi => ksi.KidId.Equals(kidId)))
             .Where(si => si.KidShopItems.Any(ksi => ksi.KidId.Equals(kidId)))
             .ToListAsync(cancellationToken);
 

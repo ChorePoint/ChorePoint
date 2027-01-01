@@ -5,7 +5,7 @@ import { AuthError } from '../../../core/types/interfaces/common/auth-error';
 import { getAuthErrorMessage } from '../../../core/consts/common/auth-error';
 
 @Component({
-  selector: 'app-parent-dashboard',
+  selector: 'app-kid-login',
   imports: [RouterLink],
   templateUrl: './kid-login.html',
   styleUrl: './kid-login.scss',
