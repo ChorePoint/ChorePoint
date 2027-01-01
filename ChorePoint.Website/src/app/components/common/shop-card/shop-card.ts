@@ -13,7 +13,7 @@ import {
 import { LoadingEmoji } from '../loading-emoji/loading-emoji';
 import { DEFAULT_DELETE_STATE } from './const';
 import { RouterLink } from '@angular/router';
-import { ShopItemCard } from '../../../core/types/dtos/parent/shop-item';
+import { ShopItemCard } from '../../../core/types/dtos/common/shop-item';
 
 @Component({
   selector: 'app-shop-card',
