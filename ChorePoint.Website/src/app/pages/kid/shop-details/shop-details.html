@@ -1,0 +1,49 @@
+
+@if (vm.shopItem()) {
+    <div class="header">
+        <div class="back-button" (click)="backToDashboard()">
+            <fa-icon [icon]="backArrow"></fa-icon>
+        </div>
+        <div class="shop-icon-large">{{ vm.shopItem()?.icon }}</div>
+        <div class="shop-title">{{ vm.shopItem()?.name }}</div>
+    </div>
+    <div class="points-banner">
+        <div class="points-label">Your Points</div>
+        <div class="points-value">{{ vm.identity().spendablePoints }}</div>
+    </div>
+    <div class="content">
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-icon">💰</div>
+                <div class="info-value">{{ vm.shopItem()?.cost }}</div>
+                <div class="info-label">Total Cost</div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">📦</div>
+                <div class="info-value">{{ vm.shopItem()!.quantity }}</div>
+                <div class="info-label">Quantity</div>
+            </div>
+        </div>
+        @if (vm.shopItem()?.description) {
+            <div class="section">
+                <div class="section-title">Description</div>
+                <div class="description-box">{{ vm.shopItem()!.description }}</div>
+            </div>
+        }
+
+        <div class="action-buttons">
+            <button class="btn btn-secondary" (click)="backToDashboard()">Save for Later</button>
+            <button class="btn" [class]="canPurchase() ? 'btn-success' : 'btn-disabled'" (click)="purchase()">
+                @if (vm.loading()) {
+                    <app-loading-emoji />
+                } @else if (!vm.submitted()) {
+                    Purchase
+                } @else {
+                    Pending ⏳
+                }
+            </button>
+        </div>
+    </div>
+} @else {
+    <app-loading-screen />
+}
