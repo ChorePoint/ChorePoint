@@ -1,5 +1,6 @@
 using ChorePoint.Application.RequestHandlers.Shop.BuyShopItem;
 using ChorePoint.Application.RequestHandlers.Shop.DeleteShopItem;
+using ChorePoint.Application.RequestHandlers.Shop.GetShopItemById;
 using ChorePoint.Application.RequestHandlers.Shop.GetShopItemsByKid;
 using ChorePoint.Application.RequestHandlers.Shop.GetShopItemsByParent;
 using ChorePoint.Application.RequestHandlers.Shop.NewShopItem;
@@ -54,6 +55,28 @@ public class ShopController(IMediator mediator) : ControllerBase
     {
         await mediator.Send(new DeleteShopItemCommand(shopItemId));
         return Ok(new { success = true, message = $"Shop item with ID [{shopItemId}] deleted successfully" });
+    }
+
+    [HttpGet("{shopItemId:int}")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> GetShopItemById(int shopItemId)
+    {
+        var result = await mediator.Send(new GetShopItemByIdQuery(shopItemId));
+
+        var message = "Shop items for logged in kid retrieved successfully";
+
+        return Ok(
+            new
+            {
+                success = true,
+                message,
+                data = result
+            }
+        );
     }
 
     [HttpGet("kid/{kidId:int?}")]

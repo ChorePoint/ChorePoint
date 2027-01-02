@@ -29,6 +29,7 @@ using ChorePoint.Application.RequestHandlers.Parent.GetKidsByParent;
 using ChorePoint.Application.RequestHandlers.Parent.UpdateKid;
 using ChorePoint.Application.RequestHandlers.Shop.BuyShopItem;
 using ChorePoint.Application.RequestHandlers.Shop.DeleteShopItem;
+using ChorePoint.Application.RequestHandlers.Shop.GetShopItemById;
 using ChorePoint.Application.RequestHandlers.Shop.GetShopItemsByKid;
 using ChorePoint.Application.RequestHandlers.Shop.GetShopItemsByParent;
 using ChorePoint.Application.RequestHandlers.Shop.NewShopItem;
@@ -116,6 +117,7 @@ public static class ApplicationExtensions
 
             services.AddTransient<IRequestHandler<BuyShopItemCommand>, BuyShopItemHandler>();
             services.AddTransient<IRequestHandler<DeleteShopItemCommand>, DeleteShopItemHandler>();
+            services.AddTransient<IRequestHandler<GetShopItemByIdQuery, GetShopItemByIdResponse>, GetShopItemByIdHandler>();
             services.AddTransient<IRequestHandler<GetShopItemsByKidQuery, IReadOnlyList<GetShopItemsByKidResponse>>, GetShopItemsByKidHandler>();
             services.AddTransient<IRequestHandler<GetShopItemsByParentQuery, IReadOnlyList<GetShopItemsByParentResponse>>, GetShopItemsByParentHandler>();
             services.AddTransient<IRequestHandler<NewShopItemCommand>, NewShopItemHandler>();
