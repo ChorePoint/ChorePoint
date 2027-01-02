@@ -19,7 +19,11 @@
             <div class="meta-label">Status</div>
             <div class="meta-value">
                     <span class="status-badge">
-                {{ shopItem.isActive ? '✅ Available' : 'Hidden' }}
+                        @if (shopItem.quantity === 0) {
+                            {{ 'Out of stock!' }}
+                        } @else {
+                            {{ shopItem.isActive ? '✅ Available' : 'Hidden' }}
+                        }
             </span>
             </div>
         </div>
